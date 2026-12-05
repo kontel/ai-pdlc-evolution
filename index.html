@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PDLC Futures Sketchpad — Incrementally Exploring How AI Transforms Product Delivery</title>
   <meta name="description" content="A research atlas for AI and product delivery. Explore the evidence, changing roles, agent systems, and possible futures of the PDLC.">
-  <link rel="stylesheet" href="styles.css?v=2026-10-31a">
+  <link rel="stylesheet" href="styles.css?v=2026-12-05a">
 </head>
 <body class="sketchpad">
 
@@ -54,8 +54,9 @@
       <li data-updated="2026-10-31" data-update-note="9.3 continuous value loops and product-risk pods"><a href="#future" data-section-id="future" data-updated="2026-10-31" data-update-note="9.3 continuous value loops and product-risk pods"><span class="section-nav-text">Future vision</span><span class="nav-freshness"></span></a></li>
       <li><a href="#product-engineer" data-section-id="product-engineer" data-updated="2026-10-17" data-update-note="10.8 attention as the review budget"><span class="section-nav-text">Product engineer role</span><span class="nav-freshness nav-freshness--recent">Updated today</span></a></li>
       <li><a href="#agent-architecture" data-section-id="agent-architecture" data-updated="2026-10-17" data-update-note="11.5 coordination patterns from the field"><span class="section-nav-text">Agent architecture</span><span class="nav-freshness nav-freshness--recent">Updated today</span></a></li>
-      <li data-updated="2026-10-31" data-update-note="Continuous value-loop research, June–October 2026"><a href="#sources" data-section-id="sources" data-updated="2026-10-31" data-update-note="Continuous value-loop research, June–October 2026"><span class="section-nav-text">Sources</span><span class="nav-freshness"></span></a></li>
-      <li data-updated="2026-11-16" data-update-note="Signals Week 46 merged, new SDLC lens"><a href="#changelog" data-section-id="changelog" data-updated="2026-11-16" data-update-note="Signals Week 46 merged, new SDLC lens"><span class="section-nav-text">Changelog</span><span class="nav-freshness"></span></a></li>
+      <li data-updated="2026-12-05" data-update-note="Section 12 (new): agentic CX for fintech implementations"><a href="#fintech-cx" data-section-id="fintech-cx" data-updated="2026-12-05" data-update-note="Section 12 (new): agentic CX for fintech implementations"><span class="section-nav-text">Fintech CX &amp; implementations</span><span class="nav-freshness"></span></a></li>
+      <li data-updated="2026-12-05" data-update-note="Agentic CX for fintech implementations, Jun 2025–Dec 2026"><a href="#sources" data-section-id="sources" data-updated="2026-12-05" data-update-note="Agentic CX for fintech implementations, Jun 2025–Dec 2026"><span class="section-nav-text">Sources</span><span class="nav-freshness"></span></a></li>
+      <li data-updated="2026-12-05" data-update-note="Section 12 Agentic CX for fintech implementations added"><a href="#changelog" data-section-id="changelog" data-updated="2026-12-05" data-update-note="Section 12 Agentic CX for fintech implementations added"><span class="section-nav-text">Changelog</span><span class="nav-freshness"></span></a></li>
     </ul>
   </div>
 </nav>
@@ -64,7 +65,7 @@
 <!-- Hero: title, subtitles, section map (first screen) -->
 <section class="hero" id="top">
   <div class="container">
-    <div class="atlas-masthead"><span>Independent thinking / evolving research</span><span class="hero-badge">Updated October 2026</span></div>
+    <div class="atlas-masthead"><span>Independent thinking / evolving research</span><span class="hero-badge">Updated December 2026</span></div>
     <div class="atlas-opening">
       <div class="atlas-opening-copy">
         <p class="atlas-eyebrow">The product delivery field guide</p>
@@ -100,7 +101,7 @@
       <div class="section-map-intro">
         <div><span class="section-map-kicker">The research index</span>
           <h2 class="section-map-title">Find your next question.</h2>
-          <p class="section-map-lead">Fourteen lenses. Read in sequence, or follow a thread.</p></div>
+          <p class="section-map-lead">Fifteen lenses. Read in sequence, or follow a thread.</p></div>
         <div class="atlas-search" hidden><label for="atlasSearch">Search the research</label><div class="atlas-search-field"><span aria-hidden="true">&#9906;</span><input id="atlasSearch" type="search" placeholder="Try &ldquo;verification&rdquo; or &ldquo;teams&rdquo;" autocomplete="off" aria-controls="sectionMap"><kbd>/</kbd></div></div>
       </div>
       <div class="atlas-index-tools" hidden>
@@ -111,7 +112,7 @@
           <button type="button" data-topic="systems" aria-pressed="false">Systems &amp; futures</button>
           <button type="button" data-topic="reference" aria-pressed="false">Reference</button>
         </div>
-        <p class="atlas-result-count" id="atlasResultCount" role="status" aria-live="polite" aria-atomic="true">14 lenses</p>
+        <p class="atlas-result-count" id="atlasResultCount" role="status" aria-live="polite" aria-atomic="true">15 lenses</p>
       </div>
       <div class="section-map-grid" id="sectionMap" role="navigation" aria-label="Research sections" tabindex="-1">
       <a href="#summary" class="section-tile" data-section-id="summary" data-updated="2026-10-17" data-update-note="Oct 2026 update; evidence legend">
@@ -186,13 +187,19 @@
         <span class="section-tile-name">Agent architecture</span>
         <span class="section-tile-flavor">Ensemble &amp; memory</span>
       </a>
-      <a href="#sources" class="section-tile" data-section-id="sources" data-updated="2026-10-31" data-update-note="Continuous value-loop research, June–October 2026">
+      <a href="#fintech-cx" class="section-tile" data-section-id="fintech-cx" data-updated="2026-12-05" data-update-note="Section 12 (new): agentic CX for fintech implementations">
         <span class="nav-freshness nav-freshness--recent section-tile-freshness">Updated today</span>
         <span class="section-tile-num">12</span>
+        <span class="section-tile-name">Fintech CX</span>
+        <span class="section-tile-flavor">Implementation graph &amp; triangulation</span>
+      </a>
+      <a href="#sources" class="section-tile" data-section-id="sources" data-updated="2026-12-05" data-update-note="Agentic CX for fintech implementations, Jun 2025–Dec 2026">
+        <span class="nav-freshness nav-freshness--recent section-tile-freshness">Updated today</span>
+        <span class="section-tile-num">13</span>
         <span class="section-tile-name">Sources</span>
         <span class="section-tile-flavor">References</span>
       </a>
-      <a href="#changelog" class="section-tile" data-section-id="changelog" data-updated="2026-11-16" data-update-note="Signals Week 46 merged, new SDLC lens">
+      <a href="#changelog" class="section-tile" data-section-id="changelog" data-updated="2026-12-05" data-update-note="Section 12 Agentic CX for fintech implementations added">
         <span class="nav-freshness nav-freshness--recent section-tile-freshness">Updated today</span>
         <span class="section-tile-num">CL</span>
         <span class="section-tile-name">Changelog</span>
@@ -3694,11 +3701,235 @@
   </div>
 </section>
 
-<!-- 12. Sources -->
+<!-- 12. Agentic CX for complex fintech implementations -->
+<section id="fintech-cx">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-number">Section 12 &mdash; Research Deep Dive</div>
+      <h2>Agentic CX for Complex Fintech Implementations</h2>
+      <p>A platform or marketplace that uses payments, split payouts, sub-merchant KYB, reconciliation, disputes and fraud tooling never quite finishes implementing. This section asks what agents change when they can <strong>triangulate four kinds of evidence</strong>: the implementation itself, production telemetry, customer-experience metrics, and everything the implementation and support teams say to the customer. It draws on research published between June 2025 and December 2026.</p>
+    </div>
+
+    <div class="callout fade-in" style="margin-top: 0;">
+      <div class="callout-title">The short answer &middot; December 2026</div>
+      <p>The gain comes from <strong>assembling evidence across the implementation</strong>, not from answering tickets autonomously. By late 2026 almost every relevant system exposes an MCP server, so an &ldquo;account investigator&rdquo; agent can be built. Two things are still missing. No vendor sells the <em>join</em> between a merchant&rsquo;s identifiers across systems, and no rigorous study measures agent impact on B2B fintech implementations. The randomized evidence from consumer support is consistent: agents raise speed, objective quality stays flat, and customers penalise bots that handle emotional or rights-related contacts. The best framing is an <strong>implementation graph</strong> that agents read, a ladder that limits what they may do, and a north star of <strong>time-to-first-payout</strong>, not containment. <span class="ev ev--model" title="Author synthesis of the evidence below">Model / estimate</span></p>
+    </div>
+
+    <!-- 12.1 Friction anatomy -->
+    <h3 id="cx-friction" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.1 Where Implementations Actually Stall <span class="nav-new">new</span> <a href="#cx-friction" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">Before deciding where agents help, find the wait. The evidence points to <strong>human review queues and serial hand-offs, not code</strong>. In Fenergo&rsquo;s survey of 600 decision-makers, <strong>70% of financial institutions had lost clients to slow onboarding</strong>, up from 48% in 2023 (<a href="https://fintech.global/2025/10/08/70-of-banks-lose-clients-due-to-slow-onboarding/" target="_blank" rel="noopener">fintech.global, Oct 2025</a>). <span class="ev ev--survey" title="Vendor-run survey, 600 respondents, fielded Aug 2025; corporate-bank KYC, an analogue for sub-merchant KYB">Survey</span> Stripe&rsquo;s guidance for platforms names the manual chokepoints directly. Partial sanctions matches wait for review, layered ownership &ldquo;slows down approval&rdquo;, and chasing document updates across a large seller base leaves teams behind. Its rule is that no seller should move money before the platform knows who they are, and it <strong>reads drop-off, time to approval and manual-review escalations against each other</strong>: high drop-off with few escalations means the flow asks for too much (<a href="https://stripe.com/resources/more/how-platforms-manage-seller-compliance" target="_blank" rel="noopener">Stripe, updated Sep 2026</a>). <span class="ev ev--vendor" title="Provider guidance, not an outcome study">Vendor</span> Yuno proposes <em>time-to-production</em>, from contract signature to first live transaction, as the payments time-to-value metric, and attributes most unplanned delay to security and compliance review (<a href="https://y.uno/en/blog/time-to-production-the-payment-metric-nobody-publishes" target="_blank" rel="noopener">Yuno, Jul 2026</a>). <span class="ev ev--model" title="Vendor blog; its 3–6 month and 40–50% figures are unsourced, so treat them as illustrative">Model / estimate</span></p>
+
+    <div class="pain-grid fade-in" style="margin-top: 1.5rem;">
+      <div class="pain-card"><span class="pain-number">1</span><h3>Identity &amp; risk</h3><p>KYB and beneficial-owner mapping, partial sanctions/PEP matches, enhanced due diligence, high-risk MCCs or jurisdictions.</p></div>
+      <div class="pain-card"><span class="pain-number">2</span><h3>Money-movement setup</h3><p>Payout accounts and holds, split rules, multi-entity and multi-currency settlement.</p></div>
+      <div class="pain-card"><span class="pain-number">3</span><h3>Integration plumbing</h3><p>Credentials, webhooks with unclear ownership, token migration, sandbox-to-production configuration drift.</p></div>
+      <div class="pain-card"><span class="pain-number">4</span><h3>Assurance</h3><p>PCI scoping, security questionnaires, data-processing review: the queue most often named as the constraint.</p></div>
+      <div class="pain-card"><span class="pain-number">5</span><h3>Post-go-live operations</h3><p>Reconciliation breaks, disputes, rolling rescreens and periodic reverification of sellers.</p></div>
+      <div class="pain-card"><span class="pain-number">6</span><h3>Governance</h3><p>Diffuse ownership across sales, implementation, risk and support; stages run one after another instead of in parallel.</p></div>
+    </div>
+    <p class="fade-in" style="font-size: 0.8125rem; color: hsl(var(--muted-foreground)); margin-top: 0.75rem;">Six friction lanes, each with its own &ldquo;who is waiting on whom&rdquo; pattern. <span class="ev ev--model" title="Author taxonomy synthesised from Stripe, Fenergo, Yuno and practitioner sources">Model / estimate</span></p>
+    <p class="fade-in vl-prose">Two implications shape everything below. First, the binding constraint is a <strong>human review queue</strong>, so agents earn their keep by preparing reviewer packets and letting serial stages run in parallel, not by writing integration code faster. Second, <strong>a marketplace implementation never ends</strong>. Every new sub-merchant is a small implementation with its own KYB, first payout and first dispute, so metrics and agents must work at two levels: the platform&rsquo;s go-live and each sub-merchant&rsquo;s time-to-first-payout.</p>
+
+    <!-- 12.2 Evidence -->
+    <h3 id="cx-evidence" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.2 What the Evidence Says About Agents in Customer Experience <span class="nav-new">new</span> <a href="#cx-evidence" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">The rigorous evidence is small, recent, and comes from consumer support. It still sets the boundary conditions for fintech design.</p>
+    <div class="grid-2 cx-cards fade-in" style="margin-top: 1rem;">
+      <div class="card">
+        <h3>Speed rises, objective quality stays flat</h3>
+        <p>A four-week randomized test with <strong>5,940 new after-sales agents</strong> at Alibaba cut issue-identification time and chat duration and raised customer ratings. It had <strong>no significant effect on repeat contacts</strong>, and top performers&rsquo; quality declined.</p>
+        <span class="metric"><a href="https://arxiv.org/abs/2603.29888" target="_blank" rel="noopener">Ni et al., Feb 2026</a></span><span class="ev ev--experiment" title="Randomized A/B test on Taobao after-sales chat: 5,940 new agents, ~2.56M chats, four weeks">Experiment</span>
+      </div>
+      <div class="card">
+        <h3>Agentic resolution lowers ratings</h3>
+        <p>In the first randomized test of AI that <em>resolves</em> chats under human supervision, chats got shorter but ratings on AI-eligible chats were <strong>substantially lower</strong>. Human intervention preserved quality in technical escalations, was less effective in emotional ones, and early timing mattered.</p>
+        <span class="metric"><a href="https://arxiv.org/abs/2605.14830" target="_blank" rel="noopener">Wang et al., May 2026</a></span><span class="ev ev--experiment" title="Randomized field experiment on Taobao: 647 workers, 680,676 chats">Experiment</span>
+      </div>
+      <div class="card">
+        <h3>Customers want a way out</h3>
+        <p><strong>87%</strong> of customers say companies using GenAI for service must provide access to a human. Only <strong>27%</strong> would try a chatbot again after a bad experience.</p>
+        <span class="metric"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-08-04-gartner-survey-finds-87-percent-of-customers-say-companies-using-genai-for-customer-service-must-provide-access-to-a-human-agent0" target="_blank" rel="noopener">Gartner, Aug 2026</a> &middot; <a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience" target="_blank" rel="noopener">Sep 2026</a></span><span class="ev ev--survey" title="Gartner survey of 3,566 B2B and B2C customers, Feb–Mar 2026; figures confirmed via trade-press coverage">Survey</span>
+      </div>
+      <div class="card">
+        <h3>No rigorous B2B implementation evidence</h3>
+        <p>Every claim that agents shorten fintech go-live (&ldquo;6 months to 30 days&rdquo;, &ldquo;44 to 14 days&rdquo;) is vendor-published and unaudited. The nearest independent test is the FCA&rsquo;s <strong>AI Live Testing</strong> cohort, including GoCardless and Barclays on KYC, AML and agentic payments, with an evaluation due in Q1 2027.</p>
+        <span class="metric"><a href="https://content.govdelivery.com/accounts/UKFCA/bulletins/413b02a" target="_blank" rel="noopener">FCA, Apr 2026</a></span><span class="ev ev--practitioner" title="Regulatory test programme; no outcomes published yet">Practitioner</span>
+      </div>
+    </div>
+    <p class="fade-in vl-prose">Fintech&rsquo;s best-known case is the warning. Klarna claimed in 2024 that AI handled two-thirds of chats at CSAT parity. In May 2025 its CEO said cost had been &ldquo;a too predominant evaluation factor&rdquo; and the company began hiring human agents again (<a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service" target="_blank" rel="noopener">Bloomberg, May 2025</a>). <span class="ev ev--practitioner" title="Executive statements reported in the press; Klarna later disputed the 'pullback' framing">Practitioner</span> Reported CSAT parity can coexist with a quality loss that leadership acknowledges, so <strong>choosing the metric is a design decision</strong>. In payments it matters more: held funds, frozen accounts, failed payouts and disputes are emotional escalations by nature, which is exactly where human hand-offs worked worst in the Alibaba trials. <span class="ev ev--model" title="Author inference from consumer-support experiments to B2B fintech">Model / estimate</span></p>
+
+    <!-- 12.3 Vendor landscape -->
+    <h3 id="cx-vendor-landscape" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.3 Every Data Plane Speaks MCP. Nobody Owns the Join. <span class="nav-new">new</span> <a href="#cx-vendor-landscape" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">In the past year, payment providers moved their agent interfaces from documentation search to reading live account state, and observability, CX and customer-success vendors followed. Each category now sees one or two evidence planes well. None joins them per account. Every outcome figure below is vendor-reported. <span class="ev ev--vendor" title="Product announcements and vendor-published customer stories; none independently audited">Vendor</span></p>
+    <div class="diagram-wrapper fade-in" style="overflow-x: auto;">
+      <table class="compare-table" style="margin: 0; min-width: 680px;">
+        <thead><tr><th>Category</th><th>Recent moves</th><th>Sees</th><th>Blind to</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Payment providers</strong></td><td><a href="https://stripe.com/blog/everything-we-announced-at-sessions-2026" target="_blank" rel="noopener">Stripe Sessions 2026</a>: a Dashboard assistant that diagnoses root causes, a preview of the agentic Stripe Console, and Smart Disputes for Connect, with onboarding-funnel and verification monitoring for platforms still in preview. <a href="https://plaid.com/docs/resources/mcp/" target="_blank" rel="noopener">Plaid&rsquo;s Dashboard MCP</a> diagnoses failing Items and returns Link funnel and error rates. <a href="https://www.adyen.com/the-latest/introducing-the-mcp-server-a-smarter-way-to-build-with-adyen" target="_blank" rel="noopener">Adyen</a> and Marqeta MCP servers add bounded write actions.</td><td class="augmented">The provider&rsquo;s side of integration health</td><td class="legacy">The merchant&rsquo;s code, observability and conversations</td></tr>
+          <tr><td><strong>CX agents</strong></td><td><a href="https://www.intercom.com/blog/whats-new-with-fin-3/" target="_blank" rel="noopener">Intercom Fin 3</a> (Oct 2025) adds deterministic Procedures and simulations, priced per outcome. <a href="https://techcrunch.com/2026/03/11/zendesk-acquires-agentic-customer-service-startup-forethought" target="_blank" rel="noopener">Zendesk acquired Forethought</a> (Mar 2026) and moved to outcome pricing. Sierra and Decagon cite consumer-fintech logos.</td><td class="augmented">Knowledge base, conversations, action connectors</td><td class="legacy">Traces, configuration, implementation stage</td></tr>
+          <tr><td><strong>Implementation &amp; CS</strong></td><td><a href="https://www.rocketlane.com/nitro" target="_blank" rel="noopener">Rocketlane Nitro</a> agents run migrations, configuration and testing inside project plans. <a href="https://www.gainsight.com/press/gainsight-proves-ai-native-services-model-for-retention-as-atlas-manages-over-75m-in-customer-arr/" target="_blank" rel="noopener">Gainsight Atlas</a> reads email, meetings and usage for risk. Gong and Clari/Salesloft added MCP servers.</td><td class="augmented">Project plans, email, meetings, usage</td><td class="legacy">API logs, webhook health, payout failures</td></tr>
+          <tr><td><strong>Observability</strong></td><td><a href="https://www.datadoghq.com/newsroom/press-releases/datadog-launches-bits-ai-sre-agent-to-resolve-incidents-faster/" target="_blank" rel="noopener">Datadog Bits AI SRE</a> is generally available, with an MCP server for logs, metrics and traces; PagerDuty, Dynatrace and Sentry ship comparable agents.</td><td class="augmented">Logs, metrics, traces, incidents</td><td class="legacy">Which customer, contract or conversation a signal belongs to</td></tr>
+          <tr><td><strong>Unified context</strong></td><td>Atlassian Rovo, Glean, Salesforce Data 360, Enterpret and Productboard Spark index tickets, CRM and feedback with permissions.</td><td class="augmented">Tickets, docs, CRM, feedback</td><td class="legacy">Telemetry and integration configuration per account</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fade-in vl-prose">The missing product is the <strong>join key</strong>: one merchant resolved across its connected accounts, API keys, webhook endpoints, trace attributes, Slack Connect channel, ticket organisation and CRM account. TSIA puts the consequence plainly: fragmented systems mean AI &ldquo;only sees fragments of the customer story&rdquo; (<a href="https://www.tsia.com/blog/ai-in-customer-success-capabilities-framework" target="_blank" rel="noopener">TSIA, 2026</a>). <span class="ev ev--practitioner" title="Analyst blog; qualitative">Practitioner</span> That join is where a payments company&rsquo;s own investment differentiates.</p>
+
+    <!-- 12.4 Implementation graph -->
+    <h3 id="implementation-graph" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.4 Framing the Problem: The Implementation Graph <span class="nav-new">new</span> <a href="#implementation-graph" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">The problem should not be framed as &ldquo;deploy a support agent&rdquo;. It is better framed as <strong>building and querying an implementation graph</strong>: an entity-resolved, time-aligned record of every platform account and sub-merchant, from which agents produce cited hypotheses for people. <span class="ev ev--model" title="Proposed framing; author synthesis">Proposed model</span></p>
+
+    <div class="value-loop-atlas cx-atlas fade-in">
+      <figure class="vl-figure" id="implementation-graph-infographic" aria-labelledby="ig-title">
+        <div class="vl-kicker"><span>01 / The implementation graph</span><span>Four evidence planes &middot; one spine &middot; one output unit</span></div>
+        <h4 id="ig-title">Triangulate the implementation.<br><em>Not the ticket.</em></h4>
+        <div class="ig-planes">
+          <div class="ig-plane"><span class="ig-plane-tag">Build</span><h5>Implementation</h5><p>API version pins, SDK versions, webhook endpoints, feature flags, split-payout rules, KYB requirement state, contracted vs configured features.</p><dl><dt>Friction looks like</dt><dd>Config diffs, sandbox-to-production drift, features paid for but never enabled.</dd></dl></div>
+          <div class="ig-plane"><span class="ig-plane-tag">Run</span><h5>Production telemetry</h5><p>Per-merchant authorisation rate and decline codes, webhook delivery and latency, payout failures, reconciliation breaks, dispute rate.</p><dl><dt>Friction looks like</dt><dd>Per-tenant SLO burn; a step change right after a config change or SDK upgrade.</dd></dl></div>
+          <div class="ig-plane"><span class="ig-plane-tag">Experience</span><h5>CX metrics</h5><p>Stage timestamps, effort score at milestones, CSAT and NPS, feature activation, health score.</p><dl><dt>Friction looks like</dt><dd>Long stage waits, effort spikes, silent drop-off.</dd></dl></div>
+          <div class="ig-plane"><span class="ig-plane-tag">Conversation</span><h5>Team communications</h5><p>Slack Connect, email, tickets, call transcripts, internal Jira threads across the implementation.</p><dl><dt>Friction looks like</dt><dd>Repeated &ldquo;where is my account?&rdquo;, document re-submissions, the same question asked twice.</dd></dl></div>
+        </div>
+        <div class="ig-spine">
+          <span class="ig-spine-label">The spine &middot; entity resolution + time alignment</span>
+          <div class="ig-ids"><span>merchant</span><span>connected accounts</span><span>API keys</span><span>webhook endpoints</span><span>non-PII <code>merchant.id</code> on spans</span><span>Slack channel</span><span>ticket org</span><span>CRM account</span></div>
+          <p>Every edge is a timestamped event: config change, deploy, error spike, ticket opened, message posted, survey answered.</p>
+        </div>
+        <div class="ig-episode">
+          <div><span class="vl-agent-label">Agent output</span><strong>Friction episode</strong></div>
+          <p>Account or sub-merchant &middot; lifecycle stage &middot; friction lane &middot; <strong>ranked hypotheses, each linked to a trace, log query, config version or message</strong> &middot; manual hours spent &middot; GMV delayed.</p>
+        </div>
+        <div class="ig-rules">
+          <div><h5>Rule 1 &middot; Two-plane corroboration</h5><p>No hypothesis reaches a customer or the roadmap unless at least two independent planes support it, for example a ticket complaint plus a telemetry delta.</p></div>
+          <div><h5>Rule 2 &middot; Disagreement is the diagnosis</h5><p>A merchant says &ldquo;webhooks are failing&rdquo; while provider-side delivery is healthy. The conflict points to the merchant&rsquo;s endpoint, secret or handler.</p></div>
+        </div>
+        <figcaption>Proposed model &middot; The value lies in resolved identifiers and an event-sourced timeline, not in choosing a graph database. <span class="ev ev--model" title="Author synthesis; no vendor or study validates the complete configuration">Model / estimate</span><span class="vl-legend"><i class="vl-agent-dot"></i>Agent work</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="fade-in vl-prose">Triangulation pays because each plane alone misleads. McKinsey describes a credit union whose apparent &ldquo;simple login&rdquo; calls were really MFA failures needing high-touch support, which only became visible when contact reasons were joined to product signals (<a href="https://www.mckinsey.com/industries/financial-services/our-insights/the-ai-powered-bank-rewiring-for-excellence-in-customer-care" target="_blank" rel="noopener">McKinsey</a>). <span class="ev ev--practitioner" title="Consulting case example">Practitioner</span> Current agents are not reliable root-cause reasoners, though. On the OpenRCA benchmark of real enterprise telemetry, the best 2025 setup found the true cause in about <strong>11%</strong> of cases (<a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf" target="_blank" rel="noopener">OpenRCA, ICLR 2025</a>). <span class="ev ev--experiment" title="Benchmark study on real telemetry">Experiment</span> Late-2026 methods that <strong>separate deterministic evidence extraction from LLM reasoning</strong> report 41&ndash;44% (<a href="https://arxiv.org/abs/2609.19825" target="_blank" rel="noopener">EviRCA, Sep 2026</a>). <span class="ev ev--experiment" title="Benchmark preprint; protocols differ across papers">Experiment</span> No benchmark yet tests what payment integrations typically break on: wrong webhook secrets, API-version pins, 3DS settings or idempotency misuse.</p>
+
+    <h4 class="fade-in vl-subheading">Design consequences</h4>
+    <div class="vl-principles fade-in">
+      <p><strong>Give agents deterministic evidence tools.</strong> &ldquo;Authorisation-rate delta for merchant M since config change C&rdquo; or &ldquo;webhook 4xx/5xx by endpoint since SDK upgrade&rdquo; should be computed by code the agent calls, not by the model.</p>
+      <p><strong>Enforce a citation contract.</strong> The output is a ranked hypothesis list in which every claim links to its evidence. Uncited claims are rejected before a person sees them.</p>
+      <p><strong>Evaluate on your own history.</strong> Measure consistency across repeated runs (pass^k) and use simulations in which both the agent and the customer act on the system. In &tau;&sup2;-bench, success fell sharply in exactly that dual-control setting (<a href="https://arxiv.org/abs/2506.07982" target="_blank" rel="noopener">Barres et al., Jun 2025</a>). <span class="ev ev--experiment" title="Customer-service agent benchmark; dual-control telecom domain">Experiment</span> Only evals on the firm&rsquo;s own incidents and implementations should decide how much autonomy agents get.</p>
+      <p><strong>Separate the reader from the actor.</strong> Customer-written Slack, email and tickets are attacker-controllable input, and 2026 studies show instructions injected through MCP tool descriptions and tool responses. The agent that reads untrusted text holds read-only credentials. Any agent that changes configuration receives only validated, structured proposals. The <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices" target="_blank" rel="noopener">MCP security best practices</a> forbid passing client tokens through to downstream services. <span class="ev ev--model" title="Author design recommendation based on the MCP specification and security preprints">Proposed model</span></p>
+      <p><strong>Keep telemetry joinable but clean.</strong> Set a non-PII merchant ID on spans at the gateway, keep prompt and response capture off or redacted in the collector, and never put sensitive data in OpenTelemetry <a href="https://opentelemetry.io/docs/concepts/signals/baggage/" target="_blank" rel="noopener">Baggage</a>, which travels to downstream services.</p>
+    </div>
+
+    <!-- 12.5 Authority ladder -->
+    <h3 id="fintech-authority-ladder" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.5 Read Freely, Draft Often, Never Move Money Alone <span class="nav-new">new</span> <a href="#fintech-authority-ladder" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">Fintech regulation does not prohibit this architecture, but it sets a floor for agent authority. The PCI Security Standards Council&rsquo;s AI guidance recommends <strong>explicit human approval for agent actions involving cleartext cardholder data</strong>. Its alternative, &ldquo;monitored autonomy&rdquo;, requires enumerated actions, shutdown triggers and rollback, with data-loss controls that run <strong>independently of the AI</strong> (<a href="https://www.helpnetsecurity.com/2026/10/09/pci-ssc-payment-environments-ai-security-guidance/" target="_blank" rel="noopener">Help Net Security, Oct 2026</a>). <span class="ev ev--practitioner" title="Standards-body guidance, reported by trade press">Practitioner</span> The ladder below extends that logic to merchant configuration, which no regulator yet addresses directly.</p>
+
+    <div class="value-loop-atlas cx-atlas fade-in">
+      <figure class="vl-figure" id="authority-ladder-infographic" aria-labelledby="ladder-title">
+        <div class="vl-kicker"><span>02 / The fintech authority ladder</span><span>Autonomy is earned per action, never by default</span></div>
+        <h4 id="ladder-title">Agents prepare.<br><em>People decide on money.</em></h4>
+        <ol class="ig-ladder">
+          <li class="ig-rung"><span class="ig-level">L0</span><strong>Observe</strong><p>Read redacted evidence across all four planes.</p><small>Card data and secrets tokenised before they reach context.</small></li>
+          <li class="ig-rung"><span class="ig-level">L1</span><strong>Explain</strong><p>Friction episodes and ranked, cited hypotheses for internal use.</p><small>Citation contract; two-plane rule.</small></li>
+          <li class="ig-rung"><span class="ig-level">L2</span><strong>Draft</strong><p>Customer messages, KYB reviewer packets, runbooks, issues.</p><small>A person edits and sends.</small></li>
+          <li class="ig-rung"><span class="ig-level">L3</span><strong>Act in sandbox</strong><p>Replay test webhooks, run config linters, open internal tickets.</p><small>Automatic, logged, short-lived scoped tokens.</small></li>
+          <li class="ig-rung"><span class="ig-level">L4</span><strong>Act live, reversibly</strong><p>Re-enable a webhook endpoint, toggle a merchant flag, adjust retries.</p><small>One human approval; auto-rollback on SLO burn.</small></li>
+          <li class="ig-rung ig-rung--human"><span class="ig-level">L5</span><strong>Never autonomous</strong><p>Refunds, payout release or holds, limits, KYB decisions, sanctions dispositions, dispute rights.</p><small>Dual control; a person decides and communicates.</small></li>
+        </ol>
+        <p class="vl-authority-note"><strong>Two operating rules.</strong> Contacts about held funds, frozen accounts or statutory dispute rights go to a person <em>early</em>, not after an agent attempt. And every rung writes one append-only decision record (evidence used, policy applied, approver, outcome) that serves PCI logging, DORA incident forensics and product learning alike.</p>
+        <figcaption>Proposed model &middot; No payments provider has published production permission tiers; this extrapolates from PCI SSC guidance, the MCP security specification, and the timing finding in the Alibaba trials. <span class="ev ev--model" title="Author synthesis">Model / estimate</span><span class="vl-legend"><i class="vl-agent-dot"></i>Agent may act <i class="vl-human-dot"></i>Human decision</span></figcaption>
+      </figure>
+    </div>
+
+    <h4 class="fade-in vl-subheading">The regulatory constraints that shape the ladder</h4>
+    <div class="diagram-wrapper fade-in" style="overflow-x: auto;">
+      <table class="compare-table" style="margin: 0; min-width: 620px;">
+        <thead><tr><th>Regime</th><th>What it means for implementation agents</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PCI DSS + PCI SSC AI guidance</strong> (2026)</td><td>Human approval for actions on cleartext card data; no credentials in prompts, context or logs; a tool that can detokenise counts as access to readable data.</td></tr>
+          <tr><td><strong>EU DORA</strong> (applies since Jan 2025)</td><td>A model API is an ICT third-party service: register entry, contract clauses, exit plans. The first list of critical providers (Nov 2025) contains hyperscalers, not standalone model labs (<a href="https://legal.pwc.de/en/news/articles/esas-publish-first-list-of-critical-ict-third-party-providers-under-dora" target="_blank" rel="noopener">PwC Legal</a>).</td></tr>
+          <tr><td><strong>EU AI Act + GDPR</strong></td><td>Emotion inference about workers has been banned since February 2025; worker performance monitoring is high-risk. Mining Slack and email to diagnose a <em>customer&rsquo;s</em> implementation fits the service purpose; using the same corpus to score <em>staff</em> does not (<a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank" rel="noopener">AI Act</a>).</td></tr>
+          <tr><td><strong>UK FCA</strong></td><td>Consumer Duty and SM&amp;CR apply rather than AI-specific rules; its 2026 good-and-poor-practice review found some firms had not tested whether consumers understood AI outputs (<a href="https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services" target="_blank" rel="noopener">FCA</a>).</td></tr>
+          <tr><td><strong>US: Federal Reserve SR 26-2</strong> (Apr 2026)</td><td>Replaced SR 11-7 as the model-risk guidance, and states that generative and agentic AI models are <em>not</em> within its scope, leaving them to firms&rsquo; own governance (<a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm" target="_blank" rel="noopener">Federal Reserve</a>). The CFPB&rsquo;s 2023 warning on chatbots that fail to recognise dispute rights remains the reference text for &ldquo;doom loops&rdquo;.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fade-in vl-prose">The resulting design rule: <strong>the implementation graph attributes friction to accounts, stages and processes, never to named employees, and runs no sentiment inference on staff.</strong> Slack Connect channels also hold the customer&rsquo;s employees&rsquo; personal data, so data-processing agreements must cover AI processing. <span class="ev ev--model" title="Author design rule derived from the regulations above; not legal advice">Model / estimate</span></p>
+
+    <!-- 12.6 CX horizons -->
+    <h3 id="cx-horizons" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.6 How Customer Experience Evolves: Four Horizons <span class="nav-new">new</span> <a href="#cx-horizons" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">The horizons differ in <strong>who notices a problem first</strong> and who talks to the customer. <span class="ev ev--model" title="Author synthesis">Model / estimate</span></p>
+    <div class="diagram-wrapper fade-in" style="overflow-x: auto;">
+      <table class="compare-table" style="margin: 0; min-width: 680px;">
+        <thead><tr><th>Horizon</th><th>Who notices first</th><th>Agent&rsquo;s role</th><th>What the customer sees</th><th>Gate to move on</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Assisted</strong><br><span class="legacy">most firms today</span></td><td>Customer, via a ticket</td><td>Copilot for the human: summarise, retrieve, draft</td><td>Faster human replies</td><td>Speed gains without repeat-contact regressions</td></tr>
+          <tr><td><strong>2. Triangulated</strong></td><td>Customer, but the diagnosis is pre-assembled</td><td>Account investigator builds friction episodes and reviewer packets</td><td>Fewer &ldquo;send us your logs&rdquo; round-trips; shorter review waits</td><td>Root-cause accuracy on an internal golden set; review-queue age</td></tr>
+          <tr><td><strong>3. Proactive</strong></td><td>The provider, from per-tenant SLO burn or a stalled stage</td><td>Detects, explains, drafts outreach; a person sends it</td><td>&ldquo;We saw your payout failures after Tuesday&rsquo;s change. Here is the fix.&rdquo;</td><td>Detection lead time; false-alarm rate</td></tr>
+          <tr><td><strong>4. Co-managed</strong></td><td>Either side&rsquo;s agents</td><td>Provider agents work with the platform&rsquo;s own coding and ops agents via MCP, within L0&ndash;L4</td><td>Integration health visible in both companies&rsquo; tools</td><td>Injection-resistant tool boundaries; provider MCP maturity</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fade-in vl-prose">Horizon 3 changes the experience most. <a href="https://www.nobl9.com/resources/every-customer-counts-tracking-slos-per-customer" target="_blank" rel="noopener">Per-customer SLOs</a> for webhook delivery, payout timeliness, KYB decision time and reconciliation-file availability, combined with config diffs and ticket spikes, let the provider reach out before the merchant files a ticket. No observability vendor builds tenant-level SLOs into its SRE agent yet, so this remains something to build. Horizon 4 is arriving from the customer side: Forrester expects customers&rsquo; own AI agents to cause single-day call spikes of <strong>100&times;</strong> normal at some brands in 2026 (<a href="https://www.forrester.com/blogs/2026-the-year-ai-gets-real-for-customer-service-but-its-not-glamorous-work/" target="_blank" rel="noopener">Forrester, Nov 2025</a>). <span class="ev ev--model" title="Analyst prediction">Model / estimate</span></p>
+    <p class="fade-in vl-prose">Across all four horizons the B2B fintech default is <strong>&ldquo;agent prepares, human decides and communicates&rdquo;</strong>. The gain is redeployment, not removal. TSIA describes the &ldquo;last mile&rdquo; of adoption (integration, data governance, security, compliance) as the part of professional services that does not commoditise, staffed increasingly by forward-deployed engineers between product engineering and delivery (<a href="https://www.tsia.com/blog/state-of-professional-services-2026-ai-economics" target="_blank" rel="noopener">TSIA, Jan 2026</a>). <span class="ev ev--practitioner" title="Analyst report summary; qualitative">Practitioner</span> Service tiers should follow <strong>complexity &times; risk rather than revenue</strong>: self-serve for hosted onboarding and standard categories, guided for multi-entity and split-payout setups where agents pre-build configuration and an engineer approves, and white-glove for high-risk verticals where people lead and agents prepare.</p>
+
+    <!-- 12.7 Framework stack -->
+    <h3 id="cx-framework-stack" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.7 The Framework Stack: Workshops Become Computed Artifacts <span class="nav-new">new</span> <a href="#cx-framework-stack" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">No single framework fits. What agents change is the <strong>cost of measurement</strong>: blueprints, journeys and health scores can be computed continuously instead of drawn in quarterly workshops. That makes provenance, evals and human calibration product-operations work. The stack arranges established frameworks by the question each answers. <span class="ev ev--model" title="Author synthesis; the frameworks are established, their combination here is proposed">Model / estimate</span></p>
+    <div class="diagram-wrapper fade-in" style="overflow-x: auto;">
+      <table class="compare-table" style="margin: 0; min-width: 720px;">
+        <thead><tr><th>Question</th><th>Framework</th><th>Applied to a payments platform</th><th>What the implementation graph changes</th></tr></thead>
+        <tbody>
+          <tr><td>Why are they hiring us?</td><td><strong><a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank" rel="noopener">Jobs-to-be-Done</a></strong>, per actor</td><td>CTO: go live without re-architecture. Finance: reconcile payouts daily. Compliance: prove KYB coverage. Sub-merchant: get paid fast.</td><td class="augmented">Struggling moments mined from conversations and tagged to jobs; interviews still supply the why</td></tr>
+          <tr><td>What is success?</td><td><strong>North Star / time-to-value</strong></td><td>Share of platforms and sub-merchants reaching first payout within X days with no unplanned manual touch</td><td class="augmented">Stage timestamps computed for every account; outliers explained from config, logs and threads</td></tr>
+          <tr><td>Where does work happen?</td><td><strong><a href="https://www.nngroup.com/articles/service-blueprints-definition/" target="_blank" rel="noopener">Service blueprint</a></strong></td><td>Customer actions, frontstage, backstage (compliance review, MID provisioning), support processes (sanctions vendors, acquirers)</td><td class="augmented">A live blueprint: each step timestamped, each crossing of the line of visibility given a measured wait</td></tr>
+          <tr><td>Where is the bottleneck?</td><td><strong>Theory of Constraints + value-stream mapping + &ldquo;implementation DORA&rdquo;</strong></td><td>Find the single constraint, usually compliance or security review, and organise around it</td><td class="augmented">Flow mined from event and case logs; agents raise throughput at the constraint with reviewer packets</td></tr>
+          <tr><td>Is it working for this customer?</td><td><strong><a href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener">Per-customer SLOs</a></strong> and error budgets</td><td>Webhook, payout, KYB-decision and reconciliation SLOs per platform; budgets gate risky config changes</td><td class="augmented">Agents correlate a tenant&rsquo;s SLO burn with that tenant&rsquo;s recent changes and tickets</td></tr>
+          <tr><td>How hard was it?</td><td><strong>Customer Effort Score</strong> at milestones</td><td>After KYB, go-live and the first dispute, not only after tickets</td><td class="augmented">Passive effort inferred from re-submissions and repeat contacts; surveys stay the calibration</td></tr>
+          <tr><td>Are they adopting?</td><td><strong>TSIA LAER</strong> + explainable health</td><td>&ldquo;Adopt&rdquo; means feature-level activation: split payouts on, disputes API used, auto-reconciliation enabled</td><td class="augmented">Contracted vs configured vs used, per account; a health score that cites its reasons</td></tr>
+          <tr><td>What do we fix next?</td><td><strong><a href="https://www.producttalk.org/opportunity-solution-tree/" target="_blank" rel="noopener">Opportunity Solution Tree</a></strong> + product ops</td><td>Outcome: cut time-to-first-payout. Opportunities: the six friction lanes.</td><td class="augmented">Opportunities proposed and sized from friction episodes, gated by evals, validated with weekly customer contact</td></tr>
+          <tr><td>Build or buy?</td><td><strong><a href="https://learnwardleymapping.com/" target="_blank" rel="noopener">Wardley mapping</a></strong></td><td>Hosted checkout is commodity; KYB orchestration and reconciliation are product; implementation copilots are genesis</td><td class="augmented">Shows where agentic implementation is a differentiator rather than a utility</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="fade-in vl-subheading">Closing the loop: from friction to roadmap</h4>
+    <ol class="cx-loop fade-in">
+      <li><strong>Capture</strong><span>Stage timestamps, config diffs, SLO burn, conversations, milestone effort scores.</span></li>
+      <li><strong>Triangulate</strong><span>Join them into friction episodes on the spine.</span></li>
+      <li><strong>Classify</strong><span>Tag each episode with its lane and the job it blocks.</span></li>
+      <li><strong>Size</strong><span>Frequency &times; delay &times; GMV at risk, from your own data.</span></li>
+      <li><strong>Decide</strong><span>A weekly product-ops review of the opportunity tree, with direct customer contact.</span></li>
+      <li><strong>Act</strong><span>Route each fix to product, docs and linting, the implementation playbook, or risk policy.</span></li>
+      <li><strong>Verify</strong><span>Check that stage p50/p90 moved and the manual-touch share fell.</span></li>
+    </ol>
+    <p class="fade-in vl-prose">This is the <a href="#continuous-value-loops">continuous value loop (9.3)</a> specialised for implementations. Its weakest link is evaluating the synthesis step: Product Talk&rsquo;s account of Vistaly rebuilding its product around AI-generated opportunity trees stresses <strong>evals and repair loops, not just better prompts</strong> (<a href="https://www.producttalk.org/generating-opportunity-solution-trees-with-ai-how-vistaly-rebuilt-its-product-around-interview-synthesis-evals-and-repair-loops/" target="_blank" rel="noopener">Product Talk</a>). <span class="ev ev--practitioner" title="Practitioner case study">Practitioner</span></p>
+
+    <!-- 12.8 Metrics -->
+    <h3 id="cx-metrics" class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin: 2.5rem 0 0.75rem;">12.8 Measure Time-to-First-Payout, Not Containment <span class="nav-new">new</span> <a href="#cx-metrics" class="anchor-link" title="Copy link to this section">&#128279;</a></h3>
+    <p class="fade-in vl-prose" style="margin-top: 0;">Agree the metrics before agents are deployed. Containment and vendor-defined resolution rate are left out on purpose: they are vendor-controlled, they reward easy tickets, and in the randomized studies they moved while objective quality did not. <span class="ev ev--model" title="Author synthesis; individual metrics anchored as noted">Model / estimate</span></p>
+    <div class="diagram-wrapper fade-in" style="overflow-x: auto;">
+      <table class="compare-table" style="margin: 0; min-width: 640px;">
+        <thead><tr><th>Family</th><th>Metrics</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Outcome</strong></td><td>Time-to-first-live-transaction (p50/p90) &middot; time-to-first-payout per sub-merchant &middot; zero-touch share &middot; GMV delayed by friction</td><td>The customer&rsquo;s job, at platform and sub-merchant level</td></tr>
+          <tr><td><strong>Flow</strong></td><td>Review-queue age at the constraint &middot; KYB first-pass rate with the drop-off / approval-time / escalation triad &middot; config change failure rate &middot; time to restore integration incidents</td><td>&ldquo;Implementation DORA&rdquo;: where the wait is and whether changes break things</td></tr>
+          <tr><td><strong>Reliability</strong></td><td>Per-tenant SLO attainment: webhook delivery, payout timeliness, KYB decision time, reconciliation match rate</td><td>Catch breaks before the customer does</td></tr>
+          <tr><td><strong>Experience</strong></td><td>Milestone effort score &middot; repeat-contact rate, split by AI-touched and human-handled &middot; &ldquo;where is my account?&rdquo; rate &middot; time-to-human for emotional or rights-related contacts</td><td>The objective quality measure the trials used, plus the cost of invisible backstage steps</td></tr>
+          <tr><td><strong>Agent quality</strong></td><td>Top-3 hypothesis hit rate on a golden set &middot; citation validity &middot; pass^k consistency &middot; proactive detection lead time and false-alarm rate &middot; draft acceptance</td><td>Autonomy is earned with evidence, not granted by a vendor benchmark</td></tr>
+          <tr><td><strong>Governance</strong></td><td>Actions by ladder level &middot; approval overrides and rollbacks &middot; redaction escapes and blocked injections &middot; cost per investigation</td><td>Shows whether the ladder holds and what the agent costs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout fade-in" style="margin-top: 2rem;">
+      <div class="callout-title">Research proposition</div>
+      <p>Agentic CX in complex fintech is mainly a lever on <strong>flow</strong>, not on conversation. Implementations wait in compliance and security review, on serial hand-offs, and on backstage steps the customer cannot see. Agents that shorten those waits, by preparing reviewer packets, flagging stalls and catching per-tenant reliability breaks first, can move time-to-first-payout. Agents that only deflect tickets risk Klarna&rsquo;s path. The open problems are <strong>identity, fidelity and authority</strong>: resolving one merchant across many systems, keeping every claim tied to evidence, and deciding what a reader of untrusted customer text may ever touch. Two things in early 2027 could settle what the evidence leaves open: the FCA&rsquo;s live-testing evaluation and the first published golden-set evaluations of payments root-cause analysis. Until then, every effect size in this domain should carry a vendor or model tag. <span class="ev ev--model" title="Author conclusion">Model / estimate</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Sources -->
 <section class="section-alt" id="sources">
   <div class="container narrow">
     <div class="section-header fade-in">
-      <div class="section-number">Section 12</div>
+      <div class="section-number">Section 13</div>
       <h2>Sources &amp; Further Reading</h2>
       <p>Research from 2025&ndash;2026. All links open in a new tab.</p>
     </div>
@@ -3826,6 +4057,44 @@
       <li><span class="source-org">TU Delft / JetBrains</span> &mdash; <a href="https://arxiv.org/abs/2601.10253" target="_blank">Developer Interaction Patterns with Proactive AI: A Five-Day Field Study</a> (IUI 2026)</li>
       <li><span class="source-org">KAIST / U. Minnesota</span> &mdash; <a href="https://arxiv.org/abs/2609.37267" target="_blank">Foundations of Proactive Agents: Principles, Technical Layers, and Proactivity-Gym</a> (Sep 2026)</li>
     </ul>
+
+    <h3 class="fade-in" style="font-size: 1.0625rem; font-weight: 600; margin-bottom: 0.75rem; margin-top: 2rem;">Agentic CX for Fintech Implementations (Jun 2025&ndash;Dec 2026; earlier foundations)</h3>
+    <ul class="sources-list fade-in">
+      <li><span class="source-org">Ni, Wang, Feng, Lu et al. / arXiv</span> &mdash; <a href="https://arxiv.org/abs/2603.29888" target="_blank">Generative AI in Action: Field Experimental Evidence from Alibaba&rsquo;s Customer Service Operations</a> (Feb 2026)</li>
+      <li><span class="source-org">Wang, Zhu, Feng, Lu, Jia / arXiv</span> &mdash; <a href="https://arxiv.org/abs/2605.14830" target="_blank">Agentic AI and Human-in-the-Loop Interventions: Field Experimental Evidence from Alibaba&rsquo;s Customer Service Operations</a> (May 2026)</li>
+      <li><span class="source-org">Gartner</span> &mdash; <a href="https://www.gartner.com/en/newsroom/press-releases/2026-08-04-gartner-survey-finds-87-percent-of-customers-say-companies-using-genai-for-customer-service-must-provide-access-to-a-human-agent0" target="_blank">87% of Customers Say Companies Using GenAI for Customer Service Must Provide Access to a Human</a> (Aug 2026)</li>
+      <li><span class="source-org">Gartner</span> &mdash; <a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-02-gartner-finds-only-27-percent-of-customers-would-try-a-chatbot-again-after-a-negative-experience" target="_blank">Only 27% of Customers Would Try a Chatbot Again After a Negative Experience</a> (Sep 2026)</li>
+      <li><span class="source-org">FCA</span> &mdash; <a href="https://content.govdelivery.com/accounts/UKFCA/bulletins/413b02a" target="_blank">AI Live Testing: second cohort</a> (Apr 2026)</li>
+      <li><span class="source-org">FCA</span> &mdash; <a href="https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services" target="_blank">AI in financial services: good and poor practice</a> (2026)</li>
+      <li><span class="source-org">Bloomberg</span> &mdash; <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service" target="_blank">Klarna Turns From AI to Real Person Customer Service</a> (May 2025)</li>
+      <li><span class="source-org">FinTech Global / Fenergo</span> &mdash; <a href="https://fintech.global/2025/10/08/70-of-banks-lose-clients-due-to-slow-onboarding/" target="_blank">70% of banks lose clients due to slow onboarding</a> (Oct 2025)</li>
+      <li><span class="source-org">Stripe</span> &mdash; <a href="https://stripe.com/resources/more/how-platforms-manage-seller-compliance" target="_blank">How platforms manage seller compliance</a> (updated Sep 2026)</li>
+      <li><span class="source-org">Stripe</span> &mdash; <a href="https://stripe.com/blog/everything-we-announced-at-sessions-2026" target="_blank">Everything we announced at Sessions 2026</a> (Apr 2026)</li>
+      <li><span class="source-org">Yuno</span> &mdash; <a href="https://y.uno/en/blog/time-to-production-the-payment-metric-nobody-publishes" target="_blank">Time-to-production: the payment metric nobody publishes</a> (Jul 2026)</li>
+      <li><span class="source-org">Plaid</span> &mdash; <a href="https://plaid.com/docs/resources/mcp/" target="_blank">Plaid MCP servers</a> (docs, 2026)</li>
+      <li><span class="source-org">Adyen</span> &mdash; <a href="https://www.adyen.com/the-latest/introducing-the-mcp-server-a-smarter-way-to-build-with-adyen" target="_blank">Introducing the MCP server</a> (Jun 2025)</li>
+      <li><span class="source-org">Intercom</span> &mdash; <a href="https://www.intercom.com/blog/whats-new-with-fin-3/" target="_blank">What&rsquo;s new with Fin 3</a> (Oct 2025)</li>
+      <li><span class="source-org">TechCrunch</span> &mdash; <a href="https://techcrunch.com/2026/03/11/zendesk-acquires-agentic-customer-service-startup-forethought" target="_blank">Zendesk acquires agentic customer service startup Forethought</a> (Mar 2026)</li>
+      <li><span class="source-org">Rocketlane</span> &mdash; <a href="https://www.rocketlane.com/nitro" target="_blank">Nitro: AI agents for implementation</a> (2026)</li>
+      <li><span class="source-org">Gainsight</span> &mdash; <a href="https://www.gainsight.com/press/gainsight-proves-ai-native-services-model-for-retention-as-atlas-manages-over-75m-in-customer-arr/" target="_blank">Atlas manages over $75M in customer ARR</a> (2026)</li>
+      <li><span class="source-org">Datadog</span> &mdash; <a href="https://www.datadoghq.com/newsroom/press-releases/datadog-launches-bits-ai-sre-agent-to-resolve-incidents-faster/" target="_blank">Bits AI SRE agent generally available</a> (Dec 2025)</li>
+      <li><span class="source-org">TSIA</span> &mdash; <a href="https://www.tsia.com/blog/ai-in-customer-success-capabilities-framework" target="_blank">AI in Customer Success: A Capabilities Framework</a> (2026)</li>
+      <li><span class="source-org">TSIA</span> &mdash; <a href="https://www.tsia.com/blog/state-of-professional-services-2026-ai-economics" target="_blank">State of Professional Services 2026</a> (Jan 2026)</li>
+      <li><span class="source-org">McKinsey</span> &mdash; <a href="https://www.mckinsey.com/industries/financial-services/our-insights/the-ai-powered-bank-rewiring-for-excellence-in-customer-care" target="_blank">The AI-powered bank: Rewiring for excellence in customer care</a></li>
+      <li><span class="source-org">Forrester</span> &mdash; <a href="https://www.forrester.com/blogs/2026-the-year-ai-gets-real-for-customer-service-but-its-not-glamorous-work/" target="_blank">2026: The Year AI Gets Real for Customer Service</a> (Nov 2025)</li>
+      <li><span class="source-org">Xu et al. / ICLR</span> &mdash; <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf" target="_blank">OpenRCA: Can Large Language Models Locate the Root Cause of Software Failures?</a> (ICLR 2025)</li>
+      <li><span class="source-org">arXiv</span> &mdash; <a href="https://arxiv.org/abs/2609.19825" target="_blank">EviRCA: evidence-grounded root-cause analysis</a> (Sep 2026)</li>
+      <li><span class="source-org">Barres et al. / arXiv</span> &mdash; <a href="https://arxiv.org/abs/2506.07982" target="_blank">&tau;&sup2;-Bench: Evaluating Conversational Agents in a Dual-Control Environment</a> (Jun 2025)</li>
+      <li><span class="source-org">Model Context Protocol</span> &mdash; <a href="https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices" target="_blank">Security Best Practices</a> (spec 2025-11-25)</li>
+      <li><span class="source-org">OpenTelemetry</span> &mdash; <a href="https://opentelemetry.io/docs/concepts/signals/baggage/" target="_blank">Baggage</a> (docs)</li>
+      <li><span class="source-org">Help Net Security / PCI SSC</span> &mdash; <a href="https://www.helpnetsecurity.com/2026/10/09/pci-ssc-payment-environments-ai-security-guidance/" target="_blank">PCI SSC guidance on AI in payment environments</a> (Oct 2026)</li>
+      <li><span class="source-org">PwC Legal</span> &mdash; <a href="https://legal.pwc.de/en/news/articles/esas-publish-first-list-of-critical-ict-third-party-providers-under-dora" target="_blank">ESAs publish first list of critical ICT third-party providers under DORA</a> (Nov 2025)</li>
+      <li><span class="source-org">European Union</span> &mdash; <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj" target="_blank">Regulation (EU) 2024/1689 (AI Act)</a> (2024)</li>
+      <li><span class="source-org">Federal Reserve / OCC / FDIC</span> &mdash; <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm" target="_blank">SR 26-2: Model Risk Management guidance</a> (Apr 2026)</li>
+      <li><span class="source-org">Nobl9</span> &mdash; <a href="https://www.nobl9.com/resources/every-customer-counts-tracking-slos-per-customer" target="_blank">Every customer counts: tracking SLOs per customer</a></li>
+      <li><span class="source-org">Product Talk</span> &mdash; <a href="https://www.producttalk.org/generating-opportunity-solution-trees-with-ai-how-vistaly-rebuilt-its-product-around-interview-synthesis-evals-and-repair-loops/" target="_blank">Generating Opportunity Solution Trees with AI: how Vistaly rebuilt its product</a> (2026)</li>
+      <li><span class="source-org">Foundations</span> &mdash; <a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank">HBR: Know Your Customers&rsquo; &ldquo;Jobs to Be Done&rdquo;</a> (2016) &middot; <a href="https://www.nngroup.com/articles/service-blueprints-definition/" target="_blank">NN/g: Service Blueprints</a> &middot; <a href="https://sre.google/sre-book/service-level-objectives/" target="_blank">Google SRE: Service Level Objectives</a> &middot; <a href="https://www.producttalk.org/opportunity-solution-tree/" target="_blank">Opportunity Solution Trees</a> &middot; <a href="https://learnwardleymapping.com/" target="_blank">Learn Wardley Mapping</a></li>
+    </ul>
   </div>
 </section>
 
@@ -3838,6 +4107,13 @@
       <p>A reverse-chronological record of substantive additions and updates.</p>
     </div>
     <div class="fade-in" style="font-size: 0.875rem; line-height: 1.8;">
+
+      <h4 style="font-size: 0.9375rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem;">5 December 2026</h4>
+      <ul style="margin-left: 1.25rem; color: hsl(var(--muted-foreground));">
+        <li><strong>Section 12</strong> &mdash; <em>Agentic CX for Complex Fintech Implementations</em> (new) &mdash; Deep research (June 2025&ndash;December 2026) on how agents can improve the implementation experience of platforms and marketplaces that use many payments features by triangulating implementation config, production telemetry, CX metrics and team communications. Eight subsections: where implementations stall (12.1), randomized and survey evidence on agents in CX (12.2), the vendor landscape and the missing per-account join (12.3), the <em>implementation graph</em> framing with friction episodes (12.4), a six-level fintech authority ladder and the PCI, DORA, EU AI Act, FCA and Fed constraints behind it (12.5), four CX horizons and service tiers (12.6), a framework stack and friction-to-roadmap loop (12.7), and a metrics set led by time-to-first-payout (12.8). Two new infographics. Proposals are tagged as models; every vendor outcome figure is tagged as vendor-reported.</li>
+        <li><strong>Section 13</strong> &mdash; <em>Sources</em> (renumbered from 12, updated) &mdash; Added a source group for Section 12.</li>
+        <li><strong>Research index</strong> &mdash; Added the Fintech CX lens (now fifteen lenses), updated the hero badge and footer to December 2026.</li>
+      </ul>
 
       <h4 style="font-size: 0.9375rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem;">16 November 2026</h4>
       <ul style="margin-left: 1.25rem; color: hsl(var(--muted-foreground));">
@@ -3989,7 +4265,7 @@
 </main>
 <footer>
   <div class="container">
-    Research Synthesis &amp; Transformation Outline &middot; March&ndash;October 2026 &middot;
+    Research Synthesis &amp; Transformation Outline &middot; March&ndash;December 2026 &middot;
     <a href="workspace.html" style="text-decoration: underline; text-underline-offset: 2px;">Agentic Workspace prototype &#8594;</a>
     &middot;
     <a href="signals.html" style="text-decoration: underline; text-underline-offset: 2px;">Signals &#8594;</a>
@@ -4006,7 +4282,7 @@
 </div>
 <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">&#8593;</button>
 
-<script src="main.js?v=2026-10-29a"></script>
+<script src="main.js?v=2026-12-05a"></script>
 <script src="explorer.js?v=2026-10-17d"></script>
 </body>
 </html>

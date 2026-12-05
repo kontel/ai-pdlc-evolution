@@ -6,7 +6,7 @@ This is an evolving research synthesis site exploring how AI transforms the ente
 
 ## File structure
 
-- `index.html` — Main sketchpad. 12 numbered sections plus a changelog. All content is in this single file.
+- `index.html` — Main sketchpad. 13 numbered sections plus a changelog. All content is in this single file.
 - `workspace.html` — Agentic workspace concept prototype (smart alerts, pulse analytics).
 - `document.html` — Full-document prose view of the same material.
 - `styles.css` — Shared stylesheet for `index.html` and `workspace.html`.
@@ -28,12 +28,13 @@ Every section uses a consistent `X.Y` numbering scheme:
 - **Section 9**: 9.1 (three-layer future), 9.2 (always-on agents and proactive swarms).
 - **Section 10**: 10.1 through 10.11
 - **Section 11**: 11.1 through 11.5
-- **Section 12**: Sources (flat list).
+- **Section 12**: 12.1 through 12.8 (agentic CX for complex fintech implementations).
+- **Section 13**: Sources (flat list).
 - **Changelog**: Reverse-chronological entries by date.
 
 When adding new subsections, increment sequentially and renumber anything that follows. Never use letter suffixes (e.g. 10.2A) — always use integers.
 
-The hero section-map tiles (`#sectionMap .section-tile-num`) must match the section headings: `ES` for the executive summary, `01`–`12` for Sections 1–12, `CL` for the changelog.
+The hero section-map tiles (`#sectionMap .section-tile-num`) must match the section headings: `ES` for the executive summary, `01`–`13` for Sections 1–13, `CL` for the changelog.
 
 ## Navigation metadata
 
@@ -67,7 +68,7 @@ The changelog section (`#changelog`) is reverse-chronological. Each entry:
 
 ## Sources convention
 
-New sources go in Section 12 (`#sources`) as `<li>` items:
+New sources go in Section 13 (`#sources`) as `<li>` items:
 
 ```html
 <li><span class="source-org">Org Name</span> &mdash; <a href="URL" target="_blank">Title</a> (Date)</li>

@@ -261,7 +261,8 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
     evolution: 'delivery', teams: 'people', discipline: 'systems',
     'beyond-code': 'delivery', roadmap: 'delivery', risks: 'systems',
     future: 'systems', 'product-engineer': 'people',
-    'agent-architecture': 'systems', sources: 'reference', changelog: 'reference'
+    'agent-architecture': 'systems', 'fintech-cx': 'delivery',
+    sources: 'reference', changelog: 'reference'
   };
   const filters = [...document.querySelectorAll('.atlas-filters button')];
   const count = document.getElementById('atlasResultCount');
