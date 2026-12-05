@@ -263,7 +263,7 @@
     </p>
     <div class="sig-meta-row">
       <span class="sig-meta-pill pulse">Updated weekly</span>
-      <span>Last refresh &middot; <strong style="color:hsl(var(--foreground));">16 Nov 2026</strong></span>
+      <span>Last refresh &middot; <strong style="color:hsl(var(--foreground));">29 Nov 2026</strong></span>
       <span>&middot; Refresh cadence: every Sunday evening</span>
       <span>&middot; <a href="#methodology" style="color:hsl(var(--foreground));">How this is produced &rarr;</a></span>
     </div>
@@ -271,14 +271,91 @@
 
   <!-- Filters (visual / progressive enhancement) -->
   <div class="sig-filters" id="sigFilters">
-    <button class="sig-chip active" data-filter="all">All <span class="sig-chip-count">123</span></button>
-    <button class="sig-chip" data-filter="sdlc">SDLC &middot; Engineering <span class="sig-chip-count">6</span></button>
+    <button class="sig-chip active" data-filter="all">All <span class="sig-chip-count">128</span></button>
+    <button class="sig-chip" data-filter="sdlc">SDLC &middot; Engineering <span class="sig-chip-count">9</span></button>
     <button class="sig-chip" data-filter="ambient">Ambient intent <span class="sig-chip-count">24</span></button>
-    <button class="sig-chip" data-filter="agentic">Agentic execution <span class="sig-chip-count">34</span></button>
+    <button class="sig-chip" data-filter="agentic">Agentic execution <span class="sig-chip-count">35</span></button>
     <button class="sig-chip" data-filter="ephemeral">Ephemeral UX <span class="sig-chip-count">26</span></button>
-    <button class="sig-chip" data-filter="cross">Cross-cutting <span class="sig-chip-count">33</span></button>
+    <button class="sig-chip" data-filter="cross">Cross-cutting <span class="sig-chip-count">34</span></button>
     <a href="graph.html" class="sig-chip" style="text-decoration:none; margin-left:auto;">Graph view &rarr;</a>
   </div>
+
+  <!-- ── Week of 17–29 November 2026 ── -->
+  <section class="sig-week fade-in">
+    <header class="sig-week-hdr">
+      <div>
+        <div class="sig-week-num">Week 48 &middot; 2026</div>
+        <div class="sig-week-range">17&ndash;29 November 2026</div>
+      </div>
+      <div class="sig-source">5 signals</div>
+    </header>
+    <div class="sig-week-tldr">
+      <strong>Headline of the week:</strong> A quiet fortnight on verifiable primary sources, with the signal sitting in <em>how unattended agents are fenced in and reviewed</em>. Claude Code narrowed its review command to bugs and rule violations with severity labels, let scheduled tasks and loops run for up to 30 days, and added hooks that can refuse a skill&rsquo;s shell commands. MCP marked its second anniversary with more than 700 million SDK downloads in 30 days and two new beta extensions, and Claude computer use reached Team and Enterprise plans. Several vendor sites (Cursor, OpenAI, Google, GitHub, Replit, Cognition) were unreachable from this run, so launches reported only by secondary coverage are left out.
+    </div>
+    <div class="sig-week-sdlc">
+      <strong>SDLC shift:</strong> The review and run-time controls around coding agents are becoming <em>configurable policy</em>. Review output is now sorted into Important, Pre-existing and Nit findings, long-running scheduled agents get a 30-day lifespan, and hooks and permission rules can block risky commands before an unattended session runs them.
+    </div>
+
+    <!-- SDLC: Software engineering -->
+    <div class="sig-layer sdlc" data-layer="sdlc">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">SE</span> Software engineering &middot; SDLC</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Nov 19</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.328 and 2.1.329: /code-review narrows to bugs and rule violations, with severity labels</a></div>
+          <div class="sig-item-summary">Agent code review is being split into <em>a correctness pass and a separate cleanup pass</em>. On most models /code-review now reports only bugs and CLAUDE.md violations, with findings marked Important, Pre-existing or Nit, and reuse and cleanup suggestions move to /simplify. With no target it reviews the whole branch against the default branch, which fixes lost diffs on multi-commit branches, and <code>--fix</code> stops if the pull request diff cannot be fetched.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Code review</span><span class="sig-tag">Anthropic</span><span class="sig-tag">Stage &middot; Review</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Nov 20</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.329 and 2.1.330: scheduled tasks and /loop run up to 30 days</a></div>
+          <div class="sig-item-summary">Recurring agent work is being treated as <em>a standing process that outlives a working day</em>, not a one-off run. Recurring scheduled tasks and <code>/loop</code> now run up to 30 days instead of 7 while their session stays open, and the session&rsquo;s scheduled tasks, loop wakeups and goal are listed in <code>/tasks</code>, where they can be stopped. Most saved tasks from earlier versions must be scheduled again in new signed-in sessions.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Long-running</span><span class="sig-tag">Anthropic</span><span class="sig-tag">Stage &middot; Operate</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Nov 25</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.330 to 2.1.332: stricter rm approvals, a hook that can refuse a skill&rsquo;s shell commands, skills from MCP servers</a></div>
+          <div class="sig-item-summary">The guardrails around what an unattended agent may run are <em>moving into hooks and permission rules teams can set</em>. More <code>rm</code> commands aimed at the root, home or a top-level folder now need approval, and are refused where nobody can answer. A new <code>PreSkillShellCommand</code> hook event can block a skill&rsquo;s inline shell commands as it loads, and <code>/permissions</code> now rejects rules that would be skipped at next start. Version 2.1.332 also adds skills served by MCP servers in beta, shown as <code>server:skill</code>.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Security</span><span class="sig-tag">Engineering practice</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Layer 2: Agentic execution -->
+    <div class="sig-layer" data-layer="agentic">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">02</span> Agentic execution</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Nov 20</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noopener">Anthropic &mdash; Computer use (beta) arrives for Claude Team and Enterprise</a></div>
+          <div class="sig-item-summary">Agents that <em>see and operate the screen</em> are now available to managed organisations, not only individual plans. Claude can see a user&rsquo;s screen and work in permitted desktop apps, in the new Claude Desktop experience and in web and mobile when &ldquo;Computer access&rdquo; is on. Rollout to organisations is gradual.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Computer use</span><span class="sig-tag">Enterprise</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Cross-cutting -->
+    <div class="sig-layer cross" data-layer="cross">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">&#8853;</span> Cross-cutting</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Nov 24</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/" target="_blank" rel="noopener">MCP &mdash; Two Years of MCP Builders</a></div>
+          <div class="sig-item-summary">The anniversary post gives a project-reported measure of <em>how far MCP has become shared infrastructure</em>. SDK downloads passed 5 billion in total and over 700 million in the 30 days before Nov 23, from more than 2,500 contributors. Skills over MCP entered beta in October and Events in November, and the next spec release is planned for March 2027, with a file upload and download extension in prototyping. Download counts are the project&rsquo;s own and measure installs, not production use.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Standard</span><span class="sig-tag">Open source</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <!-- ── Week of 9–16 November 2026 ── -->
   <section class="sig-week fade-in">
