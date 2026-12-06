@@ -263,7 +263,7 @@
     </p>
     <div class="sig-meta-row">
       <span class="sig-meta-pill pulse">Updated weekly</span>
-      <span>Last refresh &middot; <strong style="color:hsl(var(--foreground));">29 Nov 2026</strong></span>
+      <span>Last refresh &middot; <strong style="color:hsl(var(--foreground));">6 Dec 2026</strong></span>
       <span>&middot; Refresh cadence: every Sunday evening</span>
       <span>&middot; <a href="#methodology" style="color:hsl(var(--foreground));">How this is produced &rarr;</a></span>
     </div>
@@ -271,14 +271,123 @@
 
   <!-- Filters (visual / progressive enhancement) -->
   <div class="sig-filters" id="sigFilters">
-    <button class="sig-chip active" data-filter="all">All <span class="sig-chip-count">128</span></button>
-    <button class="sig-chip" data-filter="sdlc">SDLC &middot; Engineering <span class="sig-chip-count">9</span></button>
-    <button class="sig-chip" data-filter="ambient">Ambient intent <span class="sig-chip-count">24</span></button>
-    <button class="sig-chip" data-filter="agentic">Agentic execution <span class="sig-chip-count">35</span></button>
+    <button class="sig-chip active" data-filter="all">All <span class="sig-chip-count">136</span></button>
+    <button class="sig-chip" data-filter="sdlc">SDLC &middot; Engineering <span class="sig-chip-count">11</span></button>
+    <button class="sig-chip" data-filter="ambient">Ambient intent <span class="sig-chip-count">25</span></button>
+    <button class="sig-chip" data-filter="agentic">Agentic execution <span class="sig-chip-count">37</span></button>
     <button class="sig-chip" data-filter="ephemeral">Ephemeral UX <span class="sig-chip-count">26</span></button>
-    <button class="sig-chip" data-filter="cross">Cross-cutting <span class="sig-chip-count">34</span></button>
+    <button class="sig-chip" data-filter="cross">Cross-cutting <span class="sig-chip-count">37</span></button>
     <a href="graph.html" class="sig-chip" style="text-decoration:none; margin-left:auto;">Graph view &rarr;</a>
   </div>
+
+  <!-- ── Week of 30 November – 6 December 2026 ── -->
+  <section class="sig-week fade-in">
+    <header class="sig-week-hdr">
+      <div>
+        <div class="sig-week-num">Week 49 &middot; 2026</div>
+        <div class="sig-week-range">30 November &ndash; 6 December 2026</div>
+      </div>
+      <div class="sig-source">8 signals</div>
+    </header>
+    <div class="sig-week-tldr">
+      <strong>Headline of the week:</strong> Another thin week on verifiable primary sources, with the signal in <em>central policy over agent behaviour</em>. Claude Code let organisations push hooks from the Enterprise Admin Console and made headless runs fail when an action could not be checked, while Claude Managed Agents arrived on Amazon Bedrock and the Claude Platform gained a Terraform provider. Several vendor sites (OpenAI, AWS, GitHub, Simon Willison) were unreachable from this run, so launches reported only by secondary coverage are left out.
+    </div>
+    <div class="sig-week-sdlc">
+      <strong>SDLC shift:</strong> Guardrails for coding agents are becoming <em>organisation-level policy that fails closed</em>: hooks set centrally, more commands reviewed by auto mode, and non-interactive runs that return an error status instead of proceeding when a check could not be made.
+    </div>
+
+    <!-- SDLC: Software engineering -->
+    <div class="sig-layer sdlc" data-layer="sdlc">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">SE</span> Software engineering &middot; SDLC</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 3</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.336: hooks and status line managed from the Enterprise Admin Console; auto mode reviews more shell commands</a></div>
+          <div class="sig-item-summary">The controls around coding agents are being <em>set centrally by the organisation, not per developer</em>. Organisation settings in the Enterprise Admin Console can now carry hooks and a status line, and auto mode now reviews more Bash and PowerShell commands before they run. The same release adds an <code>allowedAdminConsoleOrgUUIDs</code> managed setting and identity-provider sign-in for an Amazon Bedrock proxy.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Governance</span><span class="sig-tag">Engineering practice</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 4</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.337: headless runs now fail when auto mode could not check an action</a></div>
+          <div class="sig-item-summary">Unattended agent runs are being made to <em>fail closed rather than pass silently</em>. <code>claude -p</code> and SDK runs now exit with <code>is_error: true</code> and status 1 when auto mode was unable to check an action, which CI jobs can catch; setting <code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1</code> opts out. The release also lets skills run in the background in Desktop, cloud and Remote Control sessions.</div>
+          <div class="sig-item-tags"><span class="sig-tag">CI/CD</span><span class="sig-tag">Security</span><span class="sig-tag">Stage &middot; Release</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Layer 1: Ambient intent capture -->
+    <div class="sig-layer" data-layer="ambient">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">01</span> Ambient intent capture</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 1</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude is now available on Apple Watch</a></div>
+          <div class="sig-item-summary">A voice assistant on the wrist is a new <em>always-with-you capture point</em> for intent that would otherwise be lost between meetings and desks. Users on all plans can talk with Claude from an Apple Watch. The changelog entry gives no detail on what the watch app can do beyond conversation.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Hardware</span><span class="sig-tag">Voice</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Layer 2: Agentic execution -->
+    <div class="sig-layer" data-layer="agentic">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">02</span> Agentic execution</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 1</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Managed Agents for Amazon Bedrock enters beta</a></div>
+          <div class="sig-item-summary">Hosted agent runtimes are reaching the clouds where enterprises already <em>hold their data and procurement</em>. Bedrock customers in supported regions can now run Claude Managed Agents. The entry does not list regions or pricing.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Enterprise</span><span class="sig-tag">Long-running</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Nov 30</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Projects enters beta on Team and Enterprise, running related work as parallel threads</a></div>
+          <div class="sig-item-summary">The unit of work in a chat product is shifting from a single conversation to <em>a set of parallel threads under one project</em>. The new Projects, in beta on Team and Enterprise plans, runs related work as parallel threads. Details of limits and shared context were not given in the entry.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Parallelism</span><span class="sig-tag">Enterprise</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Cross-cutting -->
+    <div class="sig-layer cross" data-layer="cross">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">&#8853;</span> Cross-cutting</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 4</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Inference hooks (beta) can check files before Claude stores them</a></div>
+          <div class="sig-item-summary">Enterprise data-loss controls are now reaching <em>the file-upload path of an agent product</em>. In this beta, an organisation&rsquo;s own endpoint can block covered file uploads in claude.ai before Claude stores them.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Governance</span><span class="sig-tag">Enterprise</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 3</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Terraform provider (beta) for managing the Claude Platform as code</a></div>
+          <div class="sig-item-summary">Treating agent-platform configuration as <em>reviewable infrastructure code</em> brings it into the same change process as the rest of an enterprise estate. The Anthropic Terraform provider, in beta, lets teams manage Claude Platform resources as code.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Governance</span><span class="sig-tag">Enterprise</span><span class="sig-tag">Toolchain</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 4</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic &mdash; Measuring model capabilities for pacing the frontier</a></div>
+          <div class="sig-item-summary">Labs are debating <em>what to measure when deciding how fast to scale</em>. Jared Kaplan argues pretraining loss is a useful but flawed pacing signal because it misses reinforcement-learning gains and can be gamed, and proposes tracking several metrics together, including a capability index, models&rsquo; ability to evade monitors, and how much AI accelerates AI research. This is the lab&rsquo;s own position paper, not independent evidence.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Governance</span><span class="sig-tag">Paper</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <!-- ── Week of 17–29 November 2026 ── -->
   <section class="sig-week fade-in">
