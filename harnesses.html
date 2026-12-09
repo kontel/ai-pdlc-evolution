@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic Harnesses &amp; Orchestrators — PDLC Futures Sketchpad</title>
+  <meta name="description" content="An interactive editorial field guide to agentic harnesses, the Bitter Lesson Crutch-to-Cage inversion, 11 coding agent architectures, and multi-harness orchestrators like T3 Code.">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Exact PDLC Futures Sketchpad design tokens (styles.css) */
+    :root {
+      --background: 0 0% 100%;
+      --foreground: 240 10% 3.9%;
+      --card: 0 0% 100%;
+      --card-foreground: 240 10% 3.9%;
+      --muted: 240 4.8% 95.9%;
+      --muted-foreground: 240 3.8% 46.1%;
+      --border: 240 5.9% 90%;
+      --primary: 240 5.9% 10%;
+      --primary-foreground: 0 0% 98%;
+      --secondary: 240 4.8% 95.9%;
+      --radius: 0.5rem;
+
+      /* Restrained editorial categorical accents (matching AGENTS.md & styles.css) */
+      --human: #2a78d6;        /* Human / Control Plane / Orchestrator */
+      --human-tint: #f2f7fd;
+      --agent: #eb6834;        /* Agent / Model Reasoning */
+      --agent-tint: #fef5f1;
+      --sage: #2b7a5b;         /* Verified / Minimalist / Savings */
+      --sage-tint: #f2f8f5;
+      --slate: #475569;        /* Protocol / Structural */
+      --slate-tint: #f4f6f8;
+      --brick: #b5454b;        /* Overhead / Cage / Risk */
+      --brick-tint: #fdf3f4;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: Consolas, "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+
+    body {
+      font-family: var(--font-sans);
+      background: hsl(var(--secondary));
+      color: hsl(var(--foreground));
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: hsl(var(--foreground)); }
+
+    /* ── Site Top Nav (matches index.html & signals.html) ── */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 56px;
+      background: hsla(var(--background), 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .nav-inner {
+      max-width: 1200px; height: 100%; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .nav-logo {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      text-decoration: none; color: hsl(var(--foreground));
+      font-size: 0.875rem; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .brand-mark {
+      display: inline-grid; place-items: center;
+      padding: 0.1rem 0.35rem; border-radius: 4px;
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+    }
+    .brand-suffix { font-weight: 400; color: hsl(var(--muted-foreground)); }
+    .nav-actions { display: flex; align-items: center; gap: 0.35rem; overflow-x: auto; }
+    .nav-link {
+      font-size: 0.75rem; font-weight: 500; color: hsl(var(--muted-foreground));
+      text-decoration: none; padding: 0.38rem 0.65rem; border-radius: var(--radius);
+      border: 1px solid transparent; white-space: nowrap; transition: all 0.15s;
+    }
+    .nav-link:hover {
+      color: hsl(var(--foreground)); background: hsl(var(--secondary)); border-color: hsl(var(--border));
+    }
+    .nav-link.active {
+      color: hsl(var(--primary-foreground)); background: hsl(var(--foreground));
+      border-color: hsl(var(--foreground)); font-weight: 600;
+    }
+
+    /* ── Editorial Hero (Paper-first, matching index.html) ── */
+    .hero {
+      margin-top: 56px;
+      background: hsl(var(--background));
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 2.25rem;
+    }
+    .masthead {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 0.5rem 1rem; padding-bottom: 1rem; margin-bottom: 1.75rem;
+      border-bottom: 1px solid hsl(var(--border));
+      font-family: var(--font-mono); font-size: 0.6875rem;
+      text-transform: uppercase; letter-spacing: 0.08em; color: hsl(var(--muted-foreground));
+    }
+    .masthead-badge {
+      padding: 0.18rem 0.55rem; border: 1px solid hsl(var(--border)); border-radius: 999px;
+      color: hsl(var(--foreground)); font-weight: 600; background: hsl(var(--secondary));
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 2.25rem; align-items: start;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: hsl(var(--muted-foreground));
+      margin-bottom: 0.65rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 700;
+      line-height: 1.08; letter-spacing: -0.04em; margin-bottom: 0.9rem;
+    }
+    .hero h1 em { font-family: var(--font-serif); font-weight: 400; font-style: italic; }
+    .hero-lead {
+      font-size: 0.96rem; color: hsl(var(--muted-foreground)); max-width: 590px;
+      line-height: 1.65; margin-bottom: 1.25rem;
+    }
+    .hero-lead strong { color: hsl(var(--foreground)); font-weight: 600; }
+
+    .hero-equation {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.4rem;
+      font-family: var(--font-mono); font-size: 0.78rem;
+      padding: 0.55rem 0.85rem; border-radius: var(--radius);
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+      margin-bottom: 1.35rem;
+    }
+    .eq-chip {
+      padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 600;
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+    }
+    .eq-model { border-left: 3px solid var(--agent); }
+    .eq-harness { border-left: 3px solid var(--sage); }
+    .eq-orch { border-left: 3px solid var(--human); }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: inherit; font-size: 0.8125rem; font-weight: 600;
+      padding: 0.55rem 0.95rem; border-radius: var(--radius);
+      border: 1px solid hsl(var(--border)); background: hsl(var(--background));
+      color: hsl(var(--foreground)); cursor: pointer; text-decoration: none;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: hsl(var(--foreground)); background: hsl(var(--secondary)); }
+    .btn-primary {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground));
+    }
+    .btn-primary:hover { opacity: 0.88; background: hsl(var(--foreground)); }
+
+    /* Hero right fieldnote panel */
+    .hero-panel {
+      background: hsl(var(--secondary));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .hero-panel-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.67rem; text-transform: uppercase;
+      letter-spacing: 0.07em; color: hsl(var(--muted-foreground));
+      padding-bottom: 0.65rem; margin-bottom: 0.85rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .hero-stat-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+    .hero-stat {
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      border-radius: 6px; padding: 0.75rem;
+    }
+    .hero-stat-num {
+      font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+      font-variant-numeric: tabular-nums; color: hsl(var(--foreground));
+    }
+    .hero-stat-lbl {
+      font-size: 0.7rem; color: hsl(var(--muted-foreground)); margin-top: 0.25rem; line-height: 1.38;
+    }
+    .hero-anchors { display: grid; gap: 0.45rem; }
+    .anchor-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding: 0.5rem 0.7rem; border-radius: 6px;
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground)); text-decoration: none; font-size: 0.74rem;
+      transition: border-color 0.14s;
+    }
+    .anchor-pill:hover { border-color: hsl(var(--foreground)); }
+    .anchor-tag {
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600;
+      padding: 0.12rem 0.4rem; border-radius: 4px; flex-shrink: 0;
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+      color: hsl(var(--foreground));
+    }
+
+    /* ── Sticky Guided Course Bar ── */
+    .course-bar {
+      position: sticky; top: 56px; z-index: 80;
+      background: hsla(var(--background), 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .course-bar-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0.55rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .stepper-tabs { display: flex; align-items: center; gap: 0.3rem; overflow-x: auto; }
+    .step-tab {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-family: inherit; font-size: 0.74rem; font-weight: 500;
+      padding: 0.38rem 0.68rem; border-radius: 6px;
+      border: 1px solid hsl(var(--border)); background: hsl(var(--background));
+      color: hsl(var(--muted-foreground)); cursor: pointer; white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .step-tab:hover { color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
+    .step-tab.active {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground)); font-weight: 600;
+    }
+    .step-tab.visited:not(.active) {
+      color: hsl(var(--foreground)); background: var(--sage-tint); border-color: #c5dfd4;
+    }
+    .step-num { font-family: var(--font-mono); font-size: 0.65rem; opacity: 0.75; }
+    .step-check { display: none; font-size: 0.68rem; color: var(--sage); font-weight: 700; }
+    .step-tab.visited .step-check { display: inline; }
+    .step-tab.active .step-check { color: hsl(var(--primary-foreground)); }
+
+    .course-controls { display: flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+    .mode-switch {
+      display: inline-flex; padding: 2px; border-radius: 6px;
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+    }
+    .mode-btn {
+      font-family: inherit; font-size: 0.6875rem; font-weight: 600;
+      padding: 0.24rem 0.55rem; border-radius: 4px; border: none;
+      background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer;
+    }
+    .mode-btn.active {
+      background: hsl(var(--background)); color: hsl(var(--foreground));
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .mastery-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 600;
+      padding: 0.25rem 0.55rem; border-radius: 999px;
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+    }
+    .mastery-track {
+      width: 44px; height: 5px; border-radius: 999px; background: hsl(var(--border)); overflow: hidden;
+    }
+    .mastery-fill {
+      height: 100%; width: 16%; border-radius: 999px;
+      background: var(--human); transition: width 0.25s ease;
+    }
+
+    /* ── Main Shell & Chapters ── */
+    .shell { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .chapter { display: none; }
+    .chapter.active-chapter { display: block; }
+    body.scroll-mode .chapter { display: block; margin-bottom: 3rem; }
+    body.scroll-mode .chapter-footer-nav { display: none; }
+
+    .chapter-hdr {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+      padding-bottom: 1rem; border-bottom: 1px solid hsl(var(--border));
+    }
+    .chapter-eyebrow {
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: hsl(var(--muted-foreground));
+      margin-bottom: 0.3rem;
+    }
+    .chapter-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.14;
+    }
+    .chapter-title em { font-family: var(--font-serif); font-weight: 400; font-style: italic; }
+    .chapter-sub {
+      font-size: 0.9rem; color: hsl(var(--muted-foreground)); max-width: 720px; margin-top: 0.35rem;
+    }
+    .chapter-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+    /* Evidence tags matching AGENTS.md */
+    .ev {
+      display: inline-flex; align-items: center;
+      font-family: var(--font-mono); font-size: 0.625rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 0.12rem 0.42rem; border-radius: 4px; vertical-align: middle;
+      cursor: help; border: 1px solid hsl(var(--border));
+    }
+    .ev--field { background: var(--sage-tint); color: var(--sage); border-color: #c5dfd4; }
+    .ev--experiment { background: var(--human-tint); color: #1e5ca8; border-color: #c7dcf5; }
+    .ev--practitioner { background: var(--agent-tint); color: #b54b20; border-color: #f4d3c5; }
+    .ev--model { background: var(--slate-tint); color: var(--slate); border-color: #d6dde6; }
+
+    /* ── Editorial Interactive Figure (Paper-first, matching .vl-figure) ── */
+    .figure {
+      background: hsl(var(--background));
+      border: 1px solid hsl(var(--border));
+      border-radius: var(--radius);
+      padding: clamp(1.1rem, 2.5vw, 1.75rem);
+      margin-bottom: 1.25rem;
+    }
+    .figure-top {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem 1rem;
+      padding-bottom: 0.8rem; margin-bottom: 1.15rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .figure-label {
+      font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; color: hsl(var(--foreground));
+    }
+    .figure-hint { font-size: 0.75rem; color: hsl(var(--muted-foreground)); }
+
+    /* ── Cards & Grids ── */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin-bottom: 1.25rem; }
+
+    .card {
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      border-radius: var(--radius); padding: 1.15rem;
+    }
+    .card h3 {
+      font-size: 0.98rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem;
+    }
+    .card p { font-size: 0.84rem; color: hsl(var(--muted-foreground)); line-height: 1.62; }
+    .card p strong { color: hsl(var(--foreground)); font-weight: 600; }
+
+    .callout {
+      background: hsl(var(--background));
+      border: 1px solid hsl(var(--border)); border-left: 3px solid hsl(var(--foreground));
+      border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1.25rem;
+    }
+    .callout--human { border-left-color: var(--human); background: var(--human-tint); }
+    .callout--agent { border-left-color: var(--agent); background: var(--agent-tint); }
+    .callout--sage { border-left-color: var(--sage); background: var(--sage-tint); }
+    .callout-title {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem;
+      color: hsl(var(--foreground));
+    }
+    .callout p { font-size: 0.86rem; color: hsl(var(--foreground)); opacity: 0.86; }
+
+    /* ── Chapter 1: Era Strip & 4-Layer X-Ray Stack ── */
+    .era-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+    .era-card {
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      border-top: 3px solid hsl(var(--border)); border-radius: var(--radius); padding: 0.95rem;
+    }
+    .era-1 { border-top-color: #a1a1aa; }
+    .era-2 { border-top-color: var(--slate); }
+    .era-3 { border-top-color: var(--sage); }
+    .era-4 { border-top-color: var(--human); }
+    .era-yr { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; color: hsl(var(--muted-foreground)); margin-bottom: 0.25rem; }
+    .era-name { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .era-desc { font-size: 0.78rem; color: hsl(var(--muted-foreground)); line-height: 1.5; }
+
+    .xray-layout { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.25rem; align-items: stretch; }
+    .stack-layers { display: flex; flex-direction: column; gap: 0.55rem; justify-content: center; }
+    .stack-layer-btn {
+      width: 100%; text-align: left; font-family: inherit;
+      padding: 0.9rem 1.05rem; border-radius: var(--radius);
+      border: 1px solid hsl(var(--border)); border-left: 3px solid hsl(var(--border));
+      background: hsl(var(--secondary)); color: hsl(var(--foreground));
+      cursor: pointer; transition: all 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .stack-layer-btn:hover { background: hsl(var(--background)); border-color: hsl(var(--foreground)); }
+    .stack-layer-btn.active { background: hsl(var(--background)); border-color: hsl(var(--foreground)); }
+    .stack-layer-btn[data-layer="3"] { border-left-color: var(--human); }
+    .stack-layer-btn[data-layer="3"].active { background: var(--human-tint); border-color: var(--human); }
+    .stack-layer-btn[data-layer="2"] { border-left-color: var(--slate); }
+    .stack-layer-btn[data-layer="2"].active { background: var(--slate-tint); border-color: var(--slate); }
+    .stack-layer-btn[data-layer="1"] { border-left-color: var(--sage); }
+    .stack-layer-btn[data-layer="1"].active { background: var(--sage-tint); border-color: var(--sage); }
+    .stack-layer-btn[data-layer="0"] { border-left-color: var(--agent); }
+    .stack-layer-btn[data-layer="0"].active { background: var(--agent-tint); border-color: var(--agent); }
+
+    .layer-tag {
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: hsl(var(--muted-foreground));
+      display: block; margin-bottom: 0.18rem;
+    }
+    .layer-title { font-size: 0.96rem; font-weight: 700; display: block; }
+    .layer-sub { font-size: 0.75rem; color: hsl(var(--muted-foreground)); display: block; margin-top: 0.12rem; }
+
+    .inspector-box {
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+      border-radius: var(--radius); padding: 1.25rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .inspector-box h4 { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.45rem; letter-spacing: -0.02em; }
+    .inspector-box p { font-size: 0.85rem; color: hsl(var(--muted-foreground)); line-height: 1.65; margin-bottom: 0.85rem; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .tag-chip {
+      font-family: var(--font-mono); font-size: 0.69rem; padding: 0.2rem 0.5rem;
+      border-radius: 4px; background: hsl(var(--background));
+      border: 1px solid hsl(var(--border)); color: hsl(var(--foreground));
+    }
+    .inspector-meta {
+      padding-top: 0.75rem; border-top: 1px solid hsl(var(--border));
+      font-size: 0.78rem; color: hsl(var(--muted-foreground));
+    }
+    .inspector-meta strong { color: hsl(var(--foreground)); }
+
+    .pill-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .pill-btn {
+      font-family: inherit; font-size: 0.75rem; font-weight: 600;
+      padding: 0.38rem 0.78rem; border-radius: 999px;
+      border: 1px solid hsl(var(--border)); background: hsl(var(--background));
+      color: hsl(var(--muted-foreground)); cursor: pointer; transition: all 0.14s;
+    }
+    .pill-btn:hover { color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
+    .pill-btn.active {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground));
+    }
+
+    /* ── Chapter 2: Empirical Stat Cards, Circuit, MVH ── */
+    .shock-card {
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      border-top: 3px solid var(--accent-col, hsl(var(--foreground)));
+      border-radius: var(--radius); padding: 1rem;
+    }
+    .shock-num {
+      font-size: 1.75rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
+      color: var(--accent-col, hsl(var(--foreground))); font-variant-numeric: tabular-nums;
+      margin-bottom: 0.35rem;
+    }
+    .shock-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .shock-desc { font-size: 0.75rem; color: hsl(var(--muted-foreground)); line-height: 1.48; }
+
+    .circuit-grid { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 1.25rem; align-items: center; }
+    .circuit-svg-wrap svg { width: 100%; height: auto; display: block; }
+    .sub-node { cursor: pointer; }
+    .sub-node:hover rect { stroke-width: 2.2; }
+    .sub-node.active rect { stroke-width: 2.5; fill: #f2f7fd; }
+
+    .mvh-layout { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 1.15rem; align-items: start; }
+    .mvh-steps { display: flex; flex-direction: column; gap: 0.4rem; }
+    .mvh-step-btn {
+      text-align: left; font-family: inherit;
+      padding: 0.7rem 0.9rem; border-radius: 6px;
+      border: 1px solid hsl(var(--border)); background: hsl(var(--background));
+      cursor: pointer; transition: all 0.14s;
+    }
+    .mvh-step-btn:hover { border-color: hsl(var(--foreground)); }
+    .mvh-step-btn.active {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground));
+    }
+    .mvh-step-btn strong { display: block; font-size: 0.82rem; }
+    .mvh-step-btn span { display: block; font-size: 0.73rem; opacity: 0.78; margin-top: 0.1rem; }
+
+    .code-box {
+      background: #fafafa; color: #18181b; border: 1px solid hsl(var(--border));
+      border-radius: var(--radius); padding: 1rem; font-family: var(--font-mono);
+      font-size: 0.76rem; line-height: 1.65; overflow-x: auto;
+    }
+    .code-line { display: block; padding: 0.08rem 0.5rem; border-radius: 4px; border-left: 3px solid transparent; }
+    .code-line.hl { background: var(--human-tint); border-left-color: var(--human); color: #09090b; font-weight: 600; }
+    .code-dim { opacity: 0.45; }
+    .code-kw { color: #2a78d6; font-weight: 600; }
+    .code-fn { color: #18181b; font-weight: 700; }
+    .code-str { color: #2b7a5b; }
+    .code-cm { color: #71717a; font-style: italic; }
+
+    /* ── Chapter 3: Crutch-to-Cage Simulator ── */
+    .sim-controls {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.9rem 1.1rem; border-radius: var(--radius);
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+      margin-bottom: 1.15rem;
+    }
+    .slider-block { flex: 1 1 280px; }
+    .slider-label-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; font-weight: 600; margin-bottom: 0.4rem;
+    }
+    input[type="range"].ed-range {
+      width: 100%; accent-color: hsl(var(--foreground)); height: 6px; cursor: pointer;
+    }
+    .preset-btns { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .preset-btn {
+      font-family: var(--font-mono); font-size: 0.67rem; font-weight: 600;
+      padding: 0.35rem 0.6rem; border-radius: 6px;
+      border: 1px solid hsl(var(--border)); background: hsl(var(--background));
+      color: hsl(var(--muted-foreground)); cursor: pointer;
+    }
+    .preset-btn:hover { color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
+    .preset-btn.active {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground));
+    }
+
+    .sim-body { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 1.2rem; align-items: center; }
+    .sim-readout { display: grid; gap: 0.65rem; }
+    .kpi-tile {
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+      border-left: 3px solid hsl(var(--border));
+      border-radius: 6px; padding: 0.8rem 0.95rem;
+    }
+    .kpi-label { font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.06em; color: hsl(var(--muted-foreground)); }
+    .kpi-val { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; margin-top: 0.12rem; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.74rem; color: hsl(var(--muted-foreground)); margin-top: 0.15rem; line-height: 1.45; }
+
+    .bar-list { display: grid; gap: 0.75rem; }
+    .bar-item-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 0.25rem;
+    }
+    .bar-meta { font-family: var(--font-mono); font-size: 0.7rem; color: hsl(var(--muted-foreground)); }
+    .bar-track {
+      height: 12px; background: hsl(var(--secondary)); border-radius: 999px;
+      overflow: hidden; border: 1px solid hsl(var(--border));
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+    .prim-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.8rem; }
+    .prim-btn {
+      text-align: left; font-family: inherit; padding: 0.7rem 0.8rem;
+      border-radius: 6px; border: 1px solid hsl(var(--border));
+      background: hsl(var(--secondary)); color: hsl(var(--foreground)); cursor: pointer;
+    }
+    .prim-btn.active {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground));
+    }
+    .prim-btn strong { display: block; font-size: 0.8rem; }
+    .prim-btn span { font-size: 0.7rem; opacity: 0.78; }
+
+    /* ── Chapter 4: Atlas & Head-to-Head Diff ── */
+    .filter-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .atlas-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 0.8rem; margin-bottom: 1.35rem;
+    }
+    .sys-card {
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      border-radius: var(--radius); padding: 0.95rem; cursor: pointer; transition: all 0.14s;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .sys-card:hover { border-color: hsl(var(--foreground)); }
+    .sys-card.selected-a { border-color: var(--human); border-width: 1.5px; background: var(--human-tint); }
+    .sys-card.selected-b { border-color: var(--agent); border-width: 1.5px; background: var(--agent-tint); }
+    .sys-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem; }
+    .sys-name { font-size: 0.95rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sys-lang {
+      font-family: var(--font-mono); font-size: 0.63rem; font-weight: 600;
+      padding: 0.12rem 0.4rem; border-radius: 4px; background: hsl(var(--secondary));
+      color: hsl(var(--muted-foreground)); border: 1px solid hsl(var(--border)); white-space: nowrap;
+    }
+    .sys-arch { font-size: 0.73rem; font-weight: 600; color: var(--human); margin-bottom: 0.3rem; }
+    .sys-desc { font-size: 0.77rem; color: hsl(var(--muted-foreground)); line-height: 1.5; margin-bottom: 0.65rem; }
+    .sys-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 0.5rem; border-top: 1px solid hsl(var(--border));
+      font-family: var(--font-mono); font-size: 0.66rem; color: hsl(var(--muted-foreground));
+    }
+
+    .diff-selects { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .diff-select {
+      font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      padding: 0.42rem 0.75rem; border-radius: 6px;
+      background: hsl(var(--background)); color: hsl(var(--foreground));
+      border: 1.5px solid hsl(var(--border)); cursor: pointer;
+    }
+    .diff-select.sel-a { border-color: var(--human); }
+    .diff-select.sel-b { border-color: var(--agent); }
+    .diff-metric-row {
+      display: grid; grid-template-columns: 145px 1fr 1fr; gap: 0.8rem;
+      align-items: center; padding: 0.48rem 0;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+    .diff-metric-lbl { font-size: 0.77rem; font-weight: 600; color: hsl(var(--foreground)); }
+    .diff-bar-wrap { display: flex; align-items: center; gap: 0.5rem; }
+    .diff-track { flex: 1; height: 9px; background: hsl(var(--secondary)); border-radius: 999px; overflow: hidden; border: 1px solid hsl(var(--border)); }
+    .diff-fill-a { height: 100%; background: var(--human); border-radius: 999px; transition: width 0.3s ease; }
+    .diff-fill-b { height: 100%; background: var(--agent); border-radius: 999px; transition: width 0.3s ease; }
+    .diff-score { font-family: var(--font-mono); font-size: 0.7rem; width: 24px; text-align: right; color: hsl(var(--muted-foreground)); font-weight: 600; }
+
+    /* ── Chapter 5: Orchestrator Simulator ── */
+    .scenario-bar { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.05rem; }
+    .scen-btn {
+      font-family: inherit; font-size: 0.75rem; font-weight: 600;
+      padding: 0.42rem 0.8rem; border-radius: 6px;
+      border: 1px solid hsl(var(--border)); background: hsl(var(--secondary));
+      color: hsl(var(--muted-foreground)); cursor: pointer; transition: all 0.14s;
+    }
+    .scen-btn:hover { color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
+    .scen-btn.active {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground));
+    }
+    .orch-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 1.15rem; align-items: start; }
+    .proto-frame {
+      background: #fafafa; border: 1px solid hsl(var(--border));
+      border-radius: var(--radius); padding: 0.9rem 1rem; font-family: var(--font-mono);
+      font-size: 0.73rem; line-height: 1.58; color: hsl(var(--foreground)); overflow-x: auto;
+    }
+    .proto-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--human); font-weight: 700; padding-bottom: 0.5rem; margin-bottom: 0.55rem;
+      border-bottom: 1px solid hsl(var(--border));
+    }
+
+    /* ── Chapter 6: Advisor & Quiz ── */
+    .advisor-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 1.25rem; align-items: start; }
+    .adv-group { margin-bottom: 0.85rem; }
+    .adv-group label {
+      display: block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.07em; color: hsl(var(--muted-foreground));
+      margin-bottom: 0.35rem;
+    }
+    .adv-opts { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .adv-opt {
+      font-family: inherit; font-size: 0.75rem; font-weight: 500;
+      padding: 0.38rem 0.68rem; border-radius: 6px;
+      border: 1px solid hsl(var(--border)); background: hsl(var(--secondary));
+      color: hsl(var(--muted-foreground)); cursor: pointer;
+    }
+    .adv-opt.active {
+      background: hsl(var(--foreground)); color: hsl(var(--primary-foreground));
+      border-color: hsl(var(--foreground)); font-weight: 600;
+    }
+    .adv-output {
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+      border-left: 3px solid var(--sage);
+      border-radius: var(--radius); padding: 1.15rem;
+    }
+    .adv-rec-title { font-size: 1.05rem; font-weight: 700; color: hsl(var(--foreground)); margin-bottom: 0.4rem; }
+    .adv-layers { display: grid; gap: 0.5rem; margin: 0.75rem 0; }
+    .adv-layer {
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      border-radius: 6px; padding: 0.6rem 0.8rem; font-size: 0.8rem; color: hsl(var(--muted-foreground));
+    }
+    .adv-layer strong {
+      display: block; font-size: 0.66rem; font-family: var(--font-mono);
+      text-transform: uppercase; color: hsl(var(--foreground)); margin-bottom: 0.15rem;
+    }
+
+    .quiz-box {
+      background: hsl(var(--background)); border: 1px solid hsl(var(--border));
+      border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.25rem;
+    }
+    .quiz-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.9rem; padding-bottom: 0.65rem; border-bottom: 1px solid hsl(var(--border));
+    }
+    .quiz-q { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.8rem; line-height: 1.4; }
+    .quiz-choices { display: grid; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .quiz-choice {
+      text-align: left; font-family: inherit; font-size: 0.84rem; font-weight: 500;
+      padding: 0.7rem 0.95rem; border-radius: 6px;
+      border: 1px solid hsl(var(--border)); background: hsl(var(--secondary));
+      color: hsl(var(--foreground)); cursor: pointer; transition: all 0.14s;
+    }
+    .quiz-choice:hover:not(:disabled) { border-color: var(--human); background: var(--human-tint); }
+    .quiz-choice.correct { background: var(--sage-tint); border-color: var(--sage); color: #194d38; font-weight: 600; }
+    .quiz-choice.wrong { background: var(--brick-tint); border-color: var(--brick); color: #7f292e; }
+    .quiz-feedback {
+      display: none; padding: 0.8rem 0.95rem; border-radius: 6px;
+      background: hsl(var(--secondary)); border-left: 3px solid var(--human);
+      font-size: 0.82rem; color: hsl(var(--foreground)); margin-bottom: 0.8rem;
+    }
+    .quiz-feedback.show { display: block; }
+
+    .source-list { list-style: none; display: grid; gap: 0.5rem; }
+    .source-list li {
+      background: hsl(var(--secondary)); border: 1px solid hsl(var(--border));
+      border-radius: 6px; padding: 0.65rem 0.9rem;
+      font-size: 0.81rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    }
+    .source-org { font-weight: 700; color: hsl(var(--foreground)); }
+    .source-list a { color: var(--human); font-weight: 600; text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+
+    .chapter-footer-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      margin-top: 1.75rem; padding-top: 1.1rem; border-top: 1px solid hsl(var(--border));
+    }
+
+    .site-footer {
+      border-top: 1px solid hsl(var(--border)); background: hsl(var(--background));
+      padding: 1.35rem 1.5rem; text-align: center;
+      font-size: 0.78rem; color: hsl(var(--muted-foreground));
+    }
+    .site-footer a { color: hsl(var(--foreground)); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .xray-layout, .circuit-grid, .mvh-layout, .sim-body, .orch-grid, .advisor-grid {
+        grid-template-columns: 1fr;
+      }
+      .era-strip, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .prim-tabs { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .era-strip, .grid-4 { grid-template-columns: 1fr; }
+      .diff-metric-row { grid-template-columns: 1fr; gap: 0.35rem; }
+      .brand-suffix { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="brand-mark" aria-hidden="true">p/</span>
+      <span>PDLC</span>
+      <span class="brand-suffix">Futures Sketchpad</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-link">Sketchpad</a>
+      <a href="signals.html" class="nav-link">Signals</a>
+      <a href="usecases.html" class="nav-link">Use cases</a>
+      <a href="harnesses.html" class="nav-link active" aria-current="page">Harnesses</a>
+      <a href="workspace.html" class="nav-link">Workspace &#8599;</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="masthead">
+      <span>Interactive field guide / Agentic runtimes &amp; control planes</span>
+      <span class="masthead-badge">Updated December 2026 &middot; 6 Click-Through Labs</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">Deep-learning synthesis</div>
+        <h1>Inside the Harness.<br><em>Above the Loop.</em></h1>
+        <p class="hero-lead">
+          An interactive click-through guide to <strong>Agentic Harnesses</strong> and <strong>Harness Orchestrators</strong> (such as T3 Code &amp; OpenHands Canvas) &mdash; built on two landmark late-2026 arXiv studies and the last three months of industry field reports.
+        </p>
+        <div class="hero-equation" aria-label="Modern agent stack equation">
+          <span class="eq-chip eq-model">Model (Reasoning)</span>
+          <span>+</span>
+          <span class="eq-chip eq-harness">Harness (Runtime Loop)</span>
+          <span>+</span>
+          <span class="eq-chip eq-orch">Orchestrator (Control Plane)</span>
+        </div>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary" id="startCourseBtn">Start guided walkthrough &#8594;</button>
+          <button type="button" class="btn" id="jumpBitterBtn">Crutch-to-Cage simulator</button>
+          <button type="button" class="btn" id="jumpOrchBtn">T3 Code control plane</button>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Research anchors and key metrics">
+        <div class="hero-panel-hdr">
+          <span>Empirical Research Spine</span>
+          <span>Sep&ndash;Dec 2026</span>
+        </div>
+        <div class="hero-stat-grid">
+          <div class="hero-stat">
+            <div class="hero-stat-num" style="color:var(--brick);">0 / 11</div>
+            <div class="hero-stat-lbl">Production harnesses import LangChain/AutoGen or vector code search <span class="ev ev--field" title="arXiv:2609.00006 — 4M LOC audit">Field</span></div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" style="color:var(--human);">+5.1 pts</div>
+            <div class="hero-stat-lbl">Avg score gain of minimalist Freehand over 1st-party frontier harnesses <span class="ev ev--experiment" title="arXiv:2612.02442 — 11 frontier settings">Exp</span></div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" style="color:var(--sage);">&minus;49%</div>
+            <div class="hero-stat-lbl">Average API cost cut using ~350-token prefix &amp; self-managed memory</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">MCP + ACP</div>
+            <div class="hero-stat-lbl">Dual protocol bus powering multi-harness orchestrators (T3 Code, Canvas)</div>
+          </div>
+        </div>
+        <div class="hero-anchors">
+          <a class="anchor-pill" href="https://arxiv.org/abs/2609.00006" target="_blank" rel="noopener">
+            <span><strong>Barbaste et al.</strong> &mdash; 11 Coding Agent Systems (4M LOC)</span>
+            <span class="anchor-tag">arXiv:2609.00006 &#8599;</span>
+          </a>
+          <a class="anchor-pill" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">
+            <span><strong>Zeng et al. (MSR)</strong> &mdash; Freehand: Bitter Lesson in Harnesses</span>
+            <span class="anchor-tag">arXiv:2612.02442 &#8599;</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<!-- Sticky Guided Stepper -->
+<div class="course-bar" role="navigation" aria-label="Interactive course chapters">
+  <div class="course-bar-inner">
+    <div class="stepper-tabs" id="stepperTabs">
+      <button type="button" class="step-tab active visited" data-ch="1"><span class="step-num">01</span> The Stack <span class="step-check">&#10003;</span></button>
+      <button type="button" class="step-tab" data-ch="2"><span class="step-num">02</span> 7 Subsystems <span class="step-check">&#10003;</span></button>
+      <button type="button" class="step-tab" data-ch="3"><span class="step-num">03</span> Bitter Lesson <span class="step-check">&#10003;</span></button>
+      <button type="button" class="step-tab" data-ch="4"><span class="step-num">04</span> 12-System Atlas <span class="step-check">&#10003;</span></button>
+      <button type="button" class="step-tab" data-ch="5"><span class="step-num">05</span> Orchestrators <span class="step-check">&#10003;</span></button>
+      <button type="button" class="step-tab" data-ch="6"><span class="step-num">06</span> Field Lab &amp; Quiz <span class="step-check">&#10003;</span></button>
+    </div>
+    <div class="course-controls">
+      <div class="mode-switch" role="group" aria-label="Reading mode">
+        <button type="button" class="mode-btn active" id="modeDeckBtn">Click-Through</button>
+        <button type="button" class="mode-btn" id="modeScrollBtn">Full Scroll</button>
+      </div>
+      <div class="mastery-pill" title="Chapters explored">
+        <span id="masteryText">1 / 6</span>
+        <div class="mastery-track"><div class="mastery-fill" id="masteryFill"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="shell" id="courseRoot">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER 01 — THE PARADIGM SHIFT
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="chapter active-chapter" id="ch-1" data-chapter="1">
+    <div class="chapter-hdr">
+      <div>
+        <div class="chapter-eyebrow">Chapter 01 &middot; Mental Model</div>
+        <h2 class="chapter-title">Why the <em>Harness</em> Became the Product</h2>
+        <p class="chapter-sub">Models provide raw probabilistic reasoning. Harnesses turn stateless token generators into reliable workers &mdash; and orchestrators coordinate fleets of them.</p>
+      </div>
+      <div class="chapter-badges">
+        <span class="ev ev--practitioner" title="Hashimoto, OpenAI, Fowler/Böckeler, Anthropic 2026">Industry synthesis</span>
+        <span class="ev ev--field" title="Terminal-Bench &amp; production repo evidence">Field data</span>
+      </div>
+    </div>
+
+    <div class="era-strip">
+      <div class="era-card era-1">
+        <div class="era-yr">2022 &ndash; 2024</div>
+        <div class="era-name">Prompt Engineering</div>
+        <div class="era-desc">Crafting better instructions for single-turn completions. The human manually pastes code, runs tests, and carries all state.</div>
+      </div>
+      <div class="era-card era-2">
+        <div class="era-yr">2025</div>
+        <div class="era-name">Context Engineering</div>
+        <div class="era-desc">Feeding the right context window via RAG, rules files, and tool schemas. Focus shifts to <em>what the model sees</em>.</div>
+      </div>
+      <div class="era-card era-3">
+        <div class="era-yr">Early&ndash;Mid 2026</div>
+        <div class="era-name">Harness Engineering</div>
+        <div class="era-desc">Engineering the runtime loop, sandboxes, verifiers, and memory. Keeping the model fixed while upgrading the harness jumps scores +14 pts.</div>
+      </div>
+      <div class="era-card era-4">
+        <div class="era-yr">Late 2026</div>
+        <div class="era-name">Harness Orchestration</div>
+        <div class="era-desc">Control planes (T3 Code, OpenHands Canvas, Omnigent) sit <em>above</em> harnesses &mdash; isolating git worktrees and delegating cross-model via MCP/ACP.</div>
+      </div>
+    </div>
+
+    <!-- Interactive X-Ray Stack -->
+    <div class="figure">
+      <div class="figure-top">
+        <span class="figure-label">Figure 01 &middot; Interactive 4-Layer Agentic Stack</span>
+        <span class="figure-hint">Click any layer to inspect responsibilities &amp; failure modes &middot; Blue = human control, Orange = model</span>
+      </div>
+      <div class="xray-layout">
+        <div class="stack-layers" id="xrayButtons">
+          <button type="button" class="stack-layer-btn active" data-layer="3">
+            <div>
+              <span class="layer-tag">Layer 3 &middot; Control Plane</span>
+              <span class="layer-title">Harness Orchestrator</span>
+              <span class="layer-sub">T3 Code &middot; OpenHands Agent Canvas &middot; Databricks Omnigent</span>
+            </div>
+            <span style="font-family:var(--font-mono);color:var(--human);">&#8594;</span>
+          </button>
+          <button type="button" class="stack-layer-btn" data-layer="2">
+            <div>
+              <span class="layer-tag">Layer 2 &middot; Interop Bus</span>
+              <span class="layer-title">Open Protocols &amp; Repo Contracts</span>
+              <span class="layer-sub">MCP (Tools) &middot; ACP (Client&#8596;Agent) &middot; AGENTS.md &middot; Skills</span>
+            </div>
+            <span style="font-family:var(--font-mono);color:var(--slate);">&#8594;</span>
+          </button>
+          <button type="button" class="stack-layer-btn" data-layer="1">
+            <div>
+              <span class="layer-tag">Layer 1 &middot; Runtime Loop</span>
+              <span class="layer-title">The Agent Harness</span>
+              <span class="layer-sub">Claude Code &middot; Codex CLI &middot; OpenCode &middot; Pi &middot; Freehand</span>
+            </div>
+            <span style="font-family:var(--font-mono);color:var(--sage);">&#8594;</span>
+          </button>
+          <button type="button" class="stack-layer-btn" data-layer="0">
+            <div>
+              <span class="layer-tag">Layer 0 &middot; Inference Engine</span>
+              <span class="layer-title">Frontier Model</span>
+              <span class="layer-sub">Claude Opus 5.5 &middot; GPT-6-astra &middot; Gemini 4 Carbon / Neon</span>
+            </div>
+            <span style="font-family:var(--font-mono);color:var(--agent);">&#8594;</span>
+          </button>
+        </div>
+
+        <div class="inspector-box" id="xrayInspector" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Cybernetic Model -->
+    <div class="card" style="margin-bottom:1.25rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.8rem;">
+        <div>
+          <div class="chapter-eyebrow" style="margin-bottom:0.15rem;">Cybernetic Harness Model (Fowler &amp; B&ouml;ckeler, 2026)</div>
+          <h3 style="margin-bottom:0;">Guides (Feedforward) vs. Sensors (Feedback)</h3>
+        </div>
+        <div class="pill-tabs" id="cyberTabs">
+          <button type="button" class="pill-btn active" data-cyber="guides">Guides &middot; Before Action</button>
+          <button type="button" class="pill-btn" data-cyber="sensors">Sensors &middot; After Action</button>
+          <button type="button" class="pill-btn" data-cyber="decouple">Decoupled Brain &amp; Hands</button>
+        </div>
+      </div>
+      <div id="cyberPanel" style="font-size:0.86rem;color:hsl(var(--muted-foreground));line-height:1.65;"></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Mitchell Hashimoto&rsquo;s Rule</h3>
+        <p><strong>Never just patch an agent&rsquo;s output.</strong> Every time an agent makes a mistake, engineer a permanent constraint, test, or script into the environment so that class of error can never recur structurally. <span class="ev ev--practitioner" title="My AI Adoption Journey, Feb 2026">Practitioner</span></p>
+      </div>
+      <div class="card">
+        <h3>OpenAI&rsquo;s 1M-LOC Agent-First Repo</h3>
+        <p>A tiny OpenAI team shipped <strong>~1,500 merged PRs</strong> and over <strong>1M lines of code</strong> with Codex by investing engineering time in repository legibility, fast tests, and deterministic verification loops instead of hand-coding. <span class="ev ev--practitioner" title="OpenAI Harness Engineering report, 2026">Case study</span></p>
+      </div>
+      <div class="card">
+        <h3>Anthropic&rsquo;s Shift-Worker Pattern</h3>
+        <p>Long-running tasks cross context windows like shift workers. Anthropic&rsquo;s Managed Agents decouple <strong>Session</strong> (append-only log), <strong>Harness</strong> (loop), and <strong>Sandbox</strong> (hands), using Planner / Generator / Evaluator topologies. <span class="ev ev--practitioner" title="Anthropic Managed Agents &amp; Long-Running Harnesses, 2026">Practitioner</span></p>
+      </div>
+    </div>
+
+    <div class="chapter-footer-nav">
+      <span style="font-size:0.78rem;color:hsl(var(--muted-foreground));">Keyboard: <kbd style="padding:0.1rem 0.38rem;border:1px solid hsl(var(--border));border-radius:4px;font-family:var(--font-mono);background:hsl(var(--background));">&larr;</kbd> <kbd style="padding:0.1rem 0.38rem;border:1px solid hsl(var(--border));border-radius:4px;font-family:var(--font-mono);background:hsl(var(--background));">&rarr;</kbd> to step through chapters.</span>
+      <button type="button" class="btn btn-primary next-ch-btn" data-goto="2">Next: Inside 4M Lines of Harness Code &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER 02 — ANATOMY OF 11 CODING AGENTS (arXiv:2609.00006v1)
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="chapter" id="ch-2" data-chapter="2">
+    <div class="chapter-hdr">
+      <div>
+        <div class="chapter-eyebrow">Chapter 02 &middot; Source-Code Autopsy &middot; arXiv:2609.00006v1</div>
+        <h2 class="chapter-title">Anatomy of 11 Production <em>Coding Agents</em></h2>
+        <p class="chapter-sub">Paul Barbaste, Tristan Darrigol, Germain Vu &amp; Tom Wiltberger (Sep 2026) audited ~4 million lines of Python, TypeScript, and Rust across 11 real harnesses &mdash; overturning conventional AI framework wisdom.</p>
+      </div>
+      <div class="chapter-badges">
+        <span class="ev ev--field" title="Static &amp; longitudinal source-code study of 11 coding agents">Field data &middot; 4M LOC</span>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="shock-card" style="--accent-col:var(--brick);">
+        <div class="shock-num">0 / 11</div>
+        <div class="shock-title">General Agent Frameworks</div>
+        <div class="shock-desc">Zero systems import LangChain, LangGraph, or AutoGen. Every single production runtime hand-rolls its own async loop.</div>
+      </div>
+      <div class="shock-card" style="--accent-col:var(--agent);">
+        <div class="shock-num">0 / 11</div>
+        <div class="shock-title">Vector Code Retrieval</div>
+        <div class="shock-desc">Zero harnesses rely on vector embeddings to search code. All 11 use deterministic tools: ripgrep, glob, tree-sitter, and repo maps.</div>
+      </div>
+      <div class="shock-card" style="--accent-col:var(--sage);">
+        <div class="shock-num">9 / 11</div>
+        <div class="shock-title">Declarative &ldquo;Skills&rdquo;</div>
+        <div class="shock-desc">Filesystem instruction packs, scripts, and tool bundles have largely replaced giant static prose prompts for behavioral steering.</div>
+      </div>
+      <div class="shock-card" style="--accent-col:var(--human);">
+        <div class="shock-num">8 / 11</div>
+        <div class="shock-title">Native MCP Adoption</div>
+        <div class="shock-desc">Model Context Protocol became the de facto universal tool bus, while ACP emerged to host child harnesses inside unified canvases.</div>
+      </div>
+    </div>
+
+    <!-- Interactive 7-Subsystem Blueprint -->
+    <div class="figure">
+      <div class="figure-top">
+        <span class="figure-label">Figure 02 &middot; The 7 Canonical Subsystems (arXiv:2609.00006)</span>
+        <span class="figure-hint">Click any subsystem node around the LLM core to inspect production implementations</span>
+      </div>
+      <div class="circuit-grid">
+        <div class="circuit-svg-wrap">
+          <svg viewBox="0 0 560 400" role="img" aria-label="Seven canonical subsystems of a coding agent harness">
+            <!-- Orbit ring -->
+            <circle cx="280" cy="200" r="136" fill="none" stroke="#d4d4d8" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <circle cx="280" cy="200" r="76" fill="#fef5f1"/>
+
+            <!-- Spokes -->
+            <g stroke="#d4d4d8" stroke-width="1.5">
+              <line x1="280" y1="154" x2="280" y2="74"/>
+              <line x1="320" y1="176" x2="412" y2="122"/>
+              <line x1="322" y1="220" x2="424" y2="256"/>
+              <line x1="296" y1="244" x2="344" y2="332"/>
+              <line x1="264" y1="244" x2="216" y2="332"/>
+              <line x1="238" y1="220" x2="136" y2="256"/>
+              <line x1="240" y1="176" x2="148" y2="122"/>
+            </g>
+
+            <!-- Center LLM core -->
+            <circle cx="280" cy="200" r="46" fill="#ffffff" stroke="#eb6834" stroke-width="2.5"/>
+            <text x="280" y="195" text-anchor="middle" fill="#b54b20" font-family="monospace" font-size="10" font-weight="700">STATELESS</text>
+            <text x="280" y="213" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="14" font-weight="700">LLM</text>
+
+            <!-- 7 Interactive Subsystem Nodes -->
+            <g class="sub-node active" data-sub="loop" transform="translate(212,26)">
+              <rect width="136" height="48" rx="8" fill="#ffffff" stroke="#2b7a5b" stroke-width="1.8"/>
+              <text x="68" y="20" text-anchor="middle" fill="#2b7a5b" font-family="monospace" font-size="9.5" font-weight="700">01 &middot; CORE</text>
+              <text x="68" y="36" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="12" font-weight="700">Agent Loop</text>
+            </g>
+
+            <g class="sub-node" data-sub="llm" transform="translate(394,86)">
+              <rect width="144" height="48" rx="8" fill="#ffffff" stroke="#eb6834" stroke-width="1.6"/>
+              <text x="72" y="20" text-anchor="middle" fill="#b54b20" font-family="monospace" font-size="9.5" font-weight="700">02 &middot; WIRE</text>
+              <text x="72" y="36" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="12" font-weight="700">LLM Integration</text>
+            </g>
+
+            <g class="sub-node" data-sub="tools" transform="translate(406,232)">
+              <rect width="140" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+              <text x="70" y="20" text-anchor="middle" fill="#475569" font-family="monospace" font-size="9.5" font-weight="700">03 &middot; HANDS</text>
+              <text x="70" y="36" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="12" font-weight="700">Tools &amp; Actions</text>
+            </g>
+
+            <g class="sub-node" data-sub="memory" transform="translate(294,332)">
+              <rect width="148" height="48" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.6"/>
+              <text x="74" y="20" text-anchor="middle" fill="#2a78d6" font-family="monospace" font-size="9.5" font-weight="700">04 &middot; STATE</text>
+              <text x="74" y="36" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="12" font-weight="700">Memory &amp; Context</text>
+            </g>
+
+            <g class="sub-node" data-sub="safety" transform="translate(116,332)">
+              <rect width="154" height="48" rx="8" fill="#ffffff" stroke="#b5454b" stroke-width="1.6"/>
+              <text x="77" y="20" text-anchor="middle" fill="#b5454b" font-family="monospace" font-size="9.5" font-weight="700">05 &middot; GUARD</text>
+              <text x="77" y="36" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="12" font-weight="700">Safety &amp; Sandbox</text>
+            </g>
+
+            <g class="sub-node" data-sub="orch" transform="translate(14,232)">
+              <rect width="144" height="48" rx="8" fill="#ffffff" stroke="#2a78d6" stroke-width="1.6"/>
+              <text x="72" y="20" text-anchor="middle" fill="#2a78d6" font-family="monospace" font-size="9.5" font-weight="700">06 &middot; SWARM</text>
+              <text x="72" y="36" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="12" font-weight="700">Orchestration</text>
+            </g>
+
+            <g class="sub-node" data-sub="ext" transform="translate(22,86)">
+              <rect width="144" height="48" rx="8" fill="#ffffff" stroke="#71717a" stroke-width="1.6"/>
+              <text x="72" y="20" text-anchor="middle" fill="#52525b" font-family="monospace" font-size="9.5" font-weight="700">07 &middot; PLATFORM</text>
+              <text x="72" y="36" text-anchor="middle" fill="#09090b" font-family="sans-serif" font-size="12" font-weight="700">Extensibility</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="inspector-box" id="subsystemInspector" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Interactive 90-Line MVH -->
+    <div class="figure">
+      <div class="figure-top">
+        <span class="figure-label">Code Walkthrough &middot; The ~90-Line Minimum Viable Harness (&sect;16.10)</span>
+        <span class="figure-hint">Click a stage to highlight the corresponding runtime lines</span>
+      </div>
+      <div class="mvh-layout">
+        <div class="mvh-steps" id="mvhSteps">
+          <button type="button" class="mvh-step-btn active" data-mvh="1">
+            <strong>1. Minimal System Contract</strong>
+            <span>Keep prefix lean &amp; cache-friendly; load repo rules dynamically.</span>
+          </button>
+          <button type="button" class="mvh-step-btn" data-mvh="2">
+            <strong>2. Hand-Rolled Async While-Loop</strong>
+            <span>No framework graph &mdash; iterate until no tool calls or budget hit.</span>
+          </button>
+          <button type="button" class="mvh-step-btn" data-mvh="3">
+            <strong>3. Explicit Safety &amp; Sandbox Gate</strong>
+            <span>Validate permissions before executing shell or file writes.</span>
+          </button>
+          <button type="button" class="mvh-step-btn" data-mvh="4">
+            <strong>4. Deterministic Tool Dispatch + Truncation</strong>
+            <span>Run bash/grep/patch and cap huge stdout before appending.</span>
+          </button>
+          <button type="button" class="mvh-step-btn" data-mvh="5">
+            <strong>5. Context Budget &amp; Compaction Hook</strong>
+            <span>Track token pressure so long runs never collapse from context rot.</span>
+          </button>
+        </div>
+        <pre class="code-box" id="mvhCode" aria-label="Minimum Viable Harness pseudocode"></pre>
+      </div>
+    </div>
+
+    <div class="callout callout--sage">
+      <div class="callout-title">The &ldquo;Platform Turn&rdquo; (Longitudinal Finding, 2026)</div>
+      <p>Quarterly git-diff analysis in <strong>arXiv:2609.00006</strong> shows coding harnesses crossed a tipping point in 2026: they evolved from standalone CLI tools into <strong>importable SDKs, declarative policy engines, skill marketplaces, and ACP-enabled platforms</strong> &mdash; rapidly converging on shared hook vocabularies and configuration syntax.</p>
+    </div>
+
+    <div class="chapter-footer-nav">
+      <button type="button" class="btn next-ch-btn" data-goto="1">&#8592; Back: The Stack</button>
+      <button type="button" class="btn btn-primary next-ch-btn" data-goto="3">Next: The Bitter Lesson &amp; Crutch-to-Cage &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER 03 — THE BITTER LESSON & FREEHAND (arXiv:2612.02442v1)
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="chapter" id="ch-3" data-chapter="3">
+    <div class="chapter-hdr">
+      <div>
+        <div class="chapter-eyebrow">Chapter 03 &middot; The Paradigm Flip &middot; arXiv:2612.02442v1</div>
+        <h2 class="chapter-title">Freehand: The <em>Bitter Lesson</em> Hits Agent Harnesses</h2>
+        <p class="chapter-sub">Zezi Zeng, Chong Luo et al. (Microsoft Research, Dec 2026) tested 191 configurations across 5 benchmark suites and 3 frontier families &mdash; revealing an inversion where heavy scaffolding helps weaker models but handcuffs frontier ones.</p>
+      </div>
+      <div class="chapter-badges">
+        <span class="ev ev--experiment" title="191 configs across 5 suites incl. Terminal-Bench 4, OSWorld 2.1, AutomationBench">Controlled eval &middot; 191 configs</span>
+      </div>
+    </div>
+
+    <!-- Interactive Crutch-to-Cage Simulator -->
+    <div class="figure">
+      <div class="figure-top">
+        <span class="figure-label">Figure 03 &middot; Interactive Crutch-to-Cage Inversion Simulator</span>
+        <span class="figure-hint">Drag capability from Lower-Tier to Frontier to watch the two curves cross</span>
+      </div>
+
+      <div class="sim-controls">
+        <div class="slider-block">
+          <div class="slider-label-row">
+            <span style="color:hsl(var(--muted-foreground));">Lower-Tier (GPT-6 Sol / Sonnet 5.5 / DeepSeek V4.1 Flash)</span>
+            <span id="simTierReadout" style="color:hsl(var(--foreground));font-family:var(--font-mono);">Frontier Tier (92%)</span>
+          </div>
+          <input type="range" min="0" max="100" value="92" id="capSlider" class="ed-range" aria-label="Model capability tier">
+        </div>
+        <div class="preset-btns">
+          <button type="button" class="preset-btn" data-cap="12">Lower-Tier (Crutch)</button>
+          <button type="button" class="preset-btn" data-cap="48">Crossover Point</button>
+          <button type="button" class="preset-btn active" data-cap="92">Frontier (Cage)</button>
+        </div>
+      </div>
+
+      <div class="sim-body">
+        <div>
+          <svg id="crutchSvg" viewBox="0 0 540 285" role="img" aria-label="Crutch to Cage crossover curve comparing heavy preset harness vs Freehand minimalist harness" style="width:100%;height:auto;display:block;">
+            <!-- Subtle paper zones -->
+            <rect x="52" y="22" width="214" height="218" fill="#fdf3f4"/>
+            <rect x="266" y="22" width="246" height="218" fill="#f2f7fd"/>
+            <text x="159" y="40" text-anchor="middle" fill="#b5454b" font-family="monospace" font-size="9.5" font-weight="700">CRUTCH ZONE (HEAVY WINS +5.1&ndash;6.7)</text>
+            <text x="389" y="40" text-anchor="middle" fill="#2a78d6" font-family="monospace" font-size="9.5" font-weight="700">CAGE ZONE (FREEHAND WINS +5.1 AVG)</text>
+
+            <!-- Gridlines -->
+            <g stroke="#e4e4e7" stroke-width="1">
+              <line x1="52" y1="66" x2="512" y2="66"/>
+              <line x1="52" y1="110" x2="512" y2="110"/>
+              <line x1="52" y1="154" x2="512" y2="154"/>
+              <line x1="52" y1="198" x2="512" y2="198"/>
+              <line x1="52" y1="240" x2="512" y2="240" stroke="#71717a"/>
+              <line x1="52" y1="22" x2="52" y2="240" stroke="#71717a"/>
+            </g>
+
+            <!-- Crossover vertical -->
+            <line x1="266" y1="22" x2="266" y2="240" stroke="#71717a" stroke-dasharray="4 4" stroke-width="1.2"/>
+
+            <!-- Heavy Preset Curve -->
+            <path d="M 52 178 C 160 144, 240 120, 266 116 C 340 104, 420 92, 512 84"
+                  fill="none" stroke="#eb6834" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Freehand Minimalist Curve -->
+            <path d="M 52 208 C 155 170, 235 128, 266 116 C 340 86, 425 60, 512 46"
+                  fill="none" stroke="#2a78d6" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Dynamic marker -->
+            <line id="simLine" x1="475" y1="22" x2="475" y2="240" stroke="#18181b" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"/>
+            <circle id="dotHeavy" cx="475" cy="87" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+            <circle id="dotFree" cx="475" cy="52" r="6" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+
+            <!-- Axes labels -->
+            <text x="16" y="135" transform="rotate(-90 16 135)" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="9.5">BENCHMARK SUCCESS</text>
+            <text x="282" y="266" text-anchor="middle" fill="#71717a" font-family="monospace" font-size="9.5">BASE MODEL CAPABILITY (LOWER-TIER &#8594; FRONTIER)</text>
+
+            <!-- Legend -->
+            <rect x="64" y="212" width="12" height="3.5" rx="2" fill="#2a78d6"/>
+            <text x="82" y="217" fill="#18181b" font-family="sans-serif" font-size="10.5" font-weight="600">Freehand (~350 tok, 1 bash tool)</text>
+            <rect x="278" y="212" width="12" height="3.5" rx="2" fill="#eb6834"/>
+            <text x="296" y="217" fill="#18181b" font-family="sans-serif" font-size="10.5" font-weight="600">Heavy 1st-Party Preset (8.5K&ndash;15.1K tok)</text>
+          </svg>
+        </div>
+
+        <div class="sim-readout" id="simReadout" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="chapter-eyebrow" style="margin-bottom:0.2rem;">Harness Audit Table (arXiv:2612.02442)</div>
+        <h3>Static Prefix Token &amp; Tool Overhead</h3>
+        <p style="margin-bottom:1rem;">Every turn in a long loop re-pays the tax of rigid system instructions and giant tool catalogs:</p>
+        <div class="bar-list">
+          <div>
+            <div class="bar-item-top">
+              <span>Codex CLI (First-Party Preset)</span>
+              <span class="bar-meta">~15,100 tokens &middot; 22&ndash;23 tools</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--brick);"></div></div>
+          </div>
+          <div>
+            <div class="bar-item-top">
+              <span>Claude Code (First-Party Preset)</span>
+              <span class="bar-meta">~8,500 tokens &middot; 22&ndash;40+ tools</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:56%;background:var(--agent);"></div></div>
+          </div>
+          <div>
+            <div class="bar-item-top">
+              <span>Pi (Minimalist CLI)</span>
+              <span class="bar-meta">&lt;1,000 tokens &middot; 4 tools</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--human);"></div></div>
+          </div>
+          <div>
+            <div class="bar-item-top">
+              <span style="color:var(--sage);">Freehand (Bitter Lesson Harness)</span>
+              <span class="bar-meta" style="color:var(--sage);">~350 tokens &middot; 1 bash tool</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:3%;min-width:12px;background:var(--sage);"></div></div>
+          </div>
+        </div>
+        <p style="margin-top:0.95rem;font-size:0.78rem;"><strong>Speed bonus:</strong> Mainstream harnesses took <strong>17% to 62% longer</strong> to finish tasks than Freehand while costing nearly 2&times; as much. <span class="ev ev--experiment" title="arXiv:2612.02442 controlled benchmarks">Experiment</span></p>
+      </div>
+
+      <div class="card">
+        <div class="chapter-eyebrow" style="margin-bottom:0.2rem;">Freehand Architecture</div>
+        <h3 style="margin-bottom:0.75rem;">Three Minimalist Primitives</h3>
+        <div class="prim-tabs" id="primTabs">
+          <button type="button" class="prim-btn active" data-prim="bash">
+            <strong>1. Raw Bash</strong>
+            <span>One universal tool</span>
+          </button>
+          <button type="button" class="prim-btn" data-prim="mem">
+            <strong>2. Editable Memory</strong>
+            <span>Model prunes itself</span>
+          </button>
+          <button type="button" class="prim-btn" data-prim="meter">
+            <strong>3. Live Meter</strong>
+            <span>Cost &amp; token HUD</span>
+          </button>
+        </div>
+        <div class="proto-frame" id="primViewer" style="min-height:175px;"></div>
+      </div>
+    </div>
+
+    <div class="callout callout--agent">
+      <div class="callout-title">Reconciling Paper 1 (2609.00006) &amp; Paper 2 (2612.02442)</div>
+      <p>These two papers are complementary, not contradictory. Keep <strong>hard environmental boundaries</strong> (sandboxes, permissions, deterministic tests, MCP/ACP integration, observability) rock-solid. Subtract <strong>soft behavioral micromanagement</strong> (15K-token preset strategy scripts, 25 redundant micro-tools, opaque auto-compaction) as soon as you run frontier models. Vercel calls this <em>&ldquo;harness improvement through subtraction&rdquo;</em>; Anthropic warns old workarounds quickly become <em>&ldquo;dead weight.&rdquo;</em></p>
+    </div>
+
+    <div class="chapter-footer-nav">
+      <button type="button" class="btn next-ch-btn" data-goto="2">&#8592; Back: 7 Subsystems</button>
+      <button type="button" class="btn btn-primary next-ch-btn" data-goto="4">Next: 12-System Atlas &amp; Head-to-Head &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER 04 — 12-SYSTEM LANDSCAPE & COMPARATOR
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="chapter" id="ch-4" data-chapter="4">
+    <div class="chapter-hdr">
+      <div>
+        <div class="chapter-eyebrow">Chapter 04 &middot; Comparative Architecture Atlas</div>
+        <h2 class="chapter-title">The <em>Coding Harness</em> Landscape (Late 2026)</h2>
+        <p class="chapter-sub">Explore the 11 production systems studied in arXiv:2609.00006 plus Microsoft&rsquo;s Freehand (arXiv:2612.02442). Filter by philosophy or select any two systems for a live architectural diff.</p>
+      </div>
+      <div class="chapter-badges">
+        <span class="ev ev--field" title="Cross-system source-code analysis + 2026 field specs">12 Systems Indexed</span>
+      </div>
+    </div>
+
+    <div class="filter-row" id="atlasFilters">
+      <button type="button" class="pill-btn active" data-cat="all">All 12 Systems</button>
+      <button type="button" class="pill-btn" data-cat="first-party">First-Party Lab CLI</button>
+      <button type="button" class="pill-btn" data-cat="minimalist">Minimalist / Bitter-Lesson</button>
+      <button type="button" class="pill-btn" data-cat="platform">Open Multi-Provider / Platform</button>
+      <button type="button" class="pill-btn" data-cat="specialized">Specialized / Multi-Channel</button>
+    </div>
+
+    <div class="atlas-grid" id="atlasGrid"></div>
+
+    <div class="figure">
+      <div class="figure-top">
+        <span class="figure-label">Figure 04 &middot; Interactive Head-to-Head Architectural Diff</span>
+        <span class="figure-hint">Pick any two harnesses (or click cards above) to compare <span class="ev ev--practitioner" title="Qualitative rubric synthesized from 2609.00006 &amp; 2612.02442">Rubric</span></span>
+      </div>
+      <div class="diff-selects">
+        <label style="font-size:0.78rem;font-weight:700;color:var(--human);">System A:
+          <select id="diffSelA" class="diff-select sel-a"></select>
+        </label>
+        <span style="font-family:var(--font-mono);color:hsl(var(--muted-foreground));font-weight:700;">VS</span>
+        <label style="font-size:0.78rem;font-weight:700;color:var(--agent);">System B:
+          <select id="diffSelB" class="diff-select sel-b"></select>
+        </label>
+      </div>
+      <div id="diffBars"></div>
+      <div id="diffVerdict" style="margin-top:0.9rem;padding-top:0.85rem;border-top:1px solid hsl(var(--border));font-size:0.82rem;color:hsl(var(--muted-foreground));"></div>
+    </div>
+
+    <div class="chapter-footer-nav">
+      <button type="button" class="btn next-ch-btn" data-goto="3">&#8592; Back: Bitter Lesson</button>
+      <button type="button" class="btn btn-primary next-ch-btn" data-goto="5">Next: Harness Orchestrators &amp; T3 Code &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER 05 — HARNESS ORCHESTRATORS & T3 CODE
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="chapter" id="ch-5" data-chapter="5">
+    <div class="chapter-hdr">
+      <div>
+        <div class="chapter-eyebrow">Chapter 05 &middot; Layer 3 Control Planes</div>
+        <h2 class="chapter-title">Above the Harness: <em>T3 Code</em> &amp; Multi-Agent Orchestrators</h2>
+        <p class="chapter-sub">Once developers run 5&ndash;30 parallel agents across Claude Code, Codex, Antigravity, and Pi, single terminals break down. Orchestrators provide workspace isolation, cross-harness delegation, and remote control surfaces.</p>
+      </div>
+      <div class="chapter-badges">
+        <span class="ev ev--practitioner" title="T3 Code Orchestrator V2, OpenHands Agent Canvas, Databricks Omnigent, Zed ACP">Late-2026 Architecture</span>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="figure-top">
+        <span class="figure-label">Figure 05 &middot; T3 Code Orchestrator V2 &amp; ACP Control Plane</span>
+        <span class="figure-hint">Select a workflow scenario to trace live routing &amp; protocol payloads</span>
+      </div>
+
+      <div class="scenario-bar" id="orchScenarios">
+        <button type="button" class="scen-btn active" data-scen="delegate">1. Cross-Harness MCP Delegation</button>
+        <button type="button" class="scen-btn" data-scen="worktree">2. Parallel Git Worktree Isolation</button>
+        <button type="button" class="scen-btn" data-scen="remote">3. Linked VPS + Mobile Supervision</button>
+        <button type="button" class="scen-btn" data-scen="acp">4. ACP Harness Hosting (Canvas / Zed)</button>
+      </div>
+
+      <div class="orch-grid">
+        <div>
+          <svg id="orchSvg" viewBox="0 0 580 350" role="img" aria-label="Multi-harness orchestrator topology diagram" style="width:100%;height:auto;display:block;">
+            <!-- Surfaces Tier (Human = Blue) -->
+            <rect x="14" y="14" width="552" height="58" rx="8" fill="#f2f7fd" stroke="#2a78d6" stroke-width="1.5"/>
+            <text x="28" y="34" fill="#1e5ca8" font-family="monospace" font-size="9.5" font-weight="700">HUMAN SURFACES (THIN CLIENTS &middot; BLUE = HUMAN CONTROL)</text>
+            <g font-family="sans-serif" font-size="11" font-weight="600" fill="#18181b">
+              <rect x="28" y="42" width="128" height="22" rx="4" fill="#ffffff" stroke="#c7dcf5"/>
+              <text x="92" y="57" text-anchor="middle">Electron Desktop</text>
+              <rect x="170" y="42" width="144" height="22" rx="4" fill="#ffffff" stroke="#c7dcf5"/>
+              <text x="242" y="57" text-anchor="middle">Web (app.t3.codes)</text>
+              <rect x="328" y="42" width="110" height="22" rx="4" fill="#ffffff" stroke="#c7dcf5"/>
+              <text x="383" y="57" text-anchor="middle">iOS / Android</text>
+              <rect x="452" y="42" width="100" height="22" rx="4" fill="#ffffff" stroke="#c7dcf5"/>
+              <text x="502" y="57" text-anchor="middle">Zed / Canvas</text>
+            </g>
+
+            <!-- Control Plane Tier -->
+            <rect x="14" y="106" width="552" height="74" rx="8" fill="#f4f4f5" stroke="#18181b" stroke-width="1.6"/>
+            <text x="28" y="126" fill="#18181b" font-family="monospace" font-size="9.5" font-weight="700">ORCHESTRATOR CONTROL PLANE (LOCAL SERVER &middot; BYOS &middot; ZERO TOKEN RESALE)</text>
+            <g font-family="monospace" font-size="9.5" fill="#18181b" font-weight="600">
+              <rect x="28" y="138" width="125" height="28" rx="5" fill="#ffffff" stroke="#d4d4d8"/>
+              <text x="90" y="156" text-anchor="middle">MCP delegate_task</text>
+              <rect x="166" y="138" width="125" height="28" rx="5" fill="#ffffff" stroke="#d4d4d8"/>
+              <text x="228" y="156" text-anchor="middle">Git Worktrees</text>
+              <rect x="304" y="138" width="125" height="28" rx="5" fill="#ffffff" stroke="#d4d4d8"/>
+              <text x="366" y="156" text-anchor="middle">ACP JSON-RPC</text>
+              <rect x="442" y="138" width="110" height="28" rx="5" fill="#ffffff" stroke="#d4d4d8"/>
+              <text x="497" y="156" text-anchor="middle">Tailscale / SSH</text>
+            </g>
+
+            <!-- Connection Paths -->
+            <path id="wireTop" d="M 290 72 L 290 106" stroke="#2a78d6" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <path id="wireLeft" d="M 140 180 L 98 228" stroke="#2b7a5b" stroke-width="2.5"/>
+            <path id="wireMid" d="M 290 180 L 290 228" stroke="#eb6834" stroke-width="2.5"/>
+            <path id="wireRight" d="M 440 180 L 482 228" stroke="#475569" stroke-width="2.5"/>
+
+            <!-- Child Harnesses Tier (Agent = Orange/Sage/Slate) -->
+            <g id="nodeChild1">
+              <rect x="14" y="228" width="170" height="106" rx="8" fill="#ffffff" stroke="#2b7a5b" stroke-width="1.6"/>
+              <text x="26" y="248" fill="#2b7a5b" font-family="monospace" font-size="9.5" font-weight="700">WORKTREE: wt/feat-ui</text>
+              <text x="26" y="269" fill="#09090b" font-family="sans-serif" font-size="12.5" font-weight="700">Antigravity / Claude</text>
+              <text x="26" y="288" fill="#71717a" font-family="sans-serif" font-size="10.5">Parent architecture</text>
+              <text x="26" y="303" fill="#71717a" font-family="sans-serif" font-size="10.5">&amp; multi-file reasoning</text>
+              <text x="26" y="323" fill="#2b7a5b" font-family="monospace" font-size="9.5" font-weight="700">STATUS: ACTIVE</text>
+            </g>
+
+            <g id="nodeChild2">
+              <rect x="205" y="228" width="170" height="106" rx="8" fill="#fef5f1" stroke="#eb6834" stroke-width="1.6"/>
+              <text x="217" y="248" fill="#b54b20" font-family="monospace" font-size="9.5" font-weight="700">WORKTREE: wt/review-ci</text>
+              <text x="217" y="269" fill="#09090b" font-family="sans-serif" font-size="12.5" font-weight="700">OpenAI Codex CLI</text>
+              <text x="217" y="288" fill="#71717a" font-family="sans-serif" font-size="10.5">Delegated fast patch</text>
+              <text x="217" y="303" fill="#71717a" font-family="sans-serif" font-size="10.5">&amp; strict sandbox tests</text>
+              <text x="217" y="323" fill="#b54b20" font-family="monospace" font-size="9.5" font-weight="700">STATUS: DELEGATED</text>
+            </g>
+
+            <g id="nodeChild3">
+              <rect x="396" y="228" width="170" height="106" rx="8" fill="#ffffff" stroke="#71717a" stroke-width="1.5"/>
+              <text x="408" y="248" fill="#475569" font-family="monospace" font-size="9.5" font-weight="700">REMOTE / ACP CHILD</text>
+              <text x="408" y="269" fill="#09090b" font-family="sans-serif" font-size="12.5" font-weight="700">Pi / OpenCode / VPS</text>
+              <text x="408" y="288" fill="#71717a" font-family="sans-serif" font-size="10.5">Minimalist quick edits</text>
+              <text x="408" y="303" fill="#71717a" font-family="sans-serif" font-size="10.5">or remote GPU runner</text>
+              <text x="408" y="323" fill="#475569" font-family="monospace" font-size="9.5" font-weight="700">STATUS: STANDBY</text>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="inspector-box" style="margin-bottom:0.8rem;padding:1rem;">
+            <h4 id="orchTitle" style="font-size:1rem;"></h4>
+            <p id="orchDesc" style="margin-bottom:0;font-size:0.82rem;"></p>
+          </div>
+          <div class="proto-frame">
+            <div class="proto-hdr">
+              <span id="orchProtoLabel">MCP WIRE TRACE</span>
+              <span>SIMULATION</span>
+            </div>
+            <pre id="orchProtoBody" style="white-space:pre-wrap;margin:0;"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card" style="border-top:3px solid var(--human);">
+        <h3>MCP &mdash; Agent &#8596; Tools &amp; Orchestrator</h3>
+        <p><strong>Model Context Protocol</strong> connects an agent harness outward to databases, APIs, browsers, and orchestrator primitives (like T3 Code&rsquo;s <code>delegate_task</code> and <code>orchestrator_capabilities</code>). Adopted by 8/11 harnesses.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--slate);">
+        <h3>ACP &mdash; Client/IDE &#8596; Agent Harness</h3>
+        <p><strong>Agent Client Protocol</strong> (created by Zed, adopted by JetBrains, Google, OpenHands, T3 Code) is <em>&ldquo;LSP for coding agents.&rdquo;</em> Uses JSON-RPC 2.0 over <code>stdio</code> so any UI can spawn and stream any harness without custom plugins.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--sage);">
+        <h3>AGENTS.md &amp; Skills &mdash; Repo &#8596; Agent</h3>
+        <p>Portable declarative repository contracts and on-demand skill directories. Decouples team engineering rules from vendor lock-in so switching between Claude Code, Codex, or Pi preserves your codebase guardrails.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>T3 Code (MIT &middot; Local-First Control Surface)</h3>
+        <p><strong>Bring Your Own Subscription (BYOS)</strong> control plane sitting above Claude Code, Codex, Cursor, OpenCode, Antigravity, Grok Build, Pi, and ACP agents. Runs a local server owning terminals, Git worktrees, inline diff review, one-click PR compilation, cross-harness MCP delegation, and Tailscale-linked remote machines across Desktop, Web, and native iOS/Android.</p>
+      </div>
+      <div class="card">
+        <h3>OpenHands Agent Canvas (MIT &middot; Cloud/Docker Host)</h3>
+        <p>Self-hosted multi-agent canvas backed by Docker, VMs, or Kubernetes. Uses <strong>ACP</strong> to host external child harnesses (Claude Code, Codex, Pi, OpenCode) inside isolated cloud sandboxes with centralized team visibility.</p>
+      </div>
+      <div class="card">
+        <h3>Databricks Omnigent (Enterprise Meta-Harness)</h3>
+        <p>Open-sourced enterprise layer tackling &ldquo;harness fatigue.&rdquo; Routes tasks across heterogeneous backends via YAML (e.g., Claude for implementation, Codex for review), enforces central budgets &amp; security policies, and adds <strong>Google Docs-style live multiplayer session sharing</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>Meta-Harness &amp; Terminal Multiplexers</h3>
+        <p><strong>Meta-Harness (Lee et al., 2026)</strong> closes the loop: an outer-loop coding agent reads up to ~10M tokens of raw execution traces to automatically rewrite and optimize the harness code itself. Meanwhile, power-user TUIs (<strong>Claude Squad, Herdr, agent-deck</strong>) multiplex parallel worktrees in <code>tmux</code>/Zellij.</p>
+      </div>
+    </div>
+
+    <div class="chapter-footer-nav">
+      <button type="button" class="btn next-ch-btn" data-goto="4">&#8592; Back: 12-System Atlas</button>
+      <button type="button" class="btn btn-primary next-ch-btn" data-goto="6">Next: Stack Architect &amp; Mastery Quiz &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CHAPTER 06 — FIELD LAB: STACK ADVISOR, QUIZ & SOURCES
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="chapter" id="ch-6" data-chapter="6">
+    <div class="chapter-hdr">
+      <div>
+        <div class="chapter-eyebrow">Chapter 06 &middot; Applied Synthesis</div>
+        <h2 class="chapter-title">Field Lab: <em>Architect Your Stack</em> &amp; Mastery Check</h2>
+        <p class="chapter-sub">Translate both papers and late-2026 orchestrator patterns into concrete engineering decisions for your team, then test your intuition.</p>
+      </div>
+      <div class="chapter-badges">
+        <span class="ev ev--model" title="Interactive decision heuristic grounded in 2609.00006 &amp; 2612.02442">Decision Blueprint</span>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="figure-top">
+        <span class="figure-label">Figure 06 &middot; Interactive Harness &amp; Orchestrator Blueprint Generator</span>
+        <span class="figure-hint">Toggle your team constraints to generate a tailored 3-layer stack</span>
+      </div>
+      <div class="advisor-grid">
+        <div id="advisorControls">
+          <div class="adv-group">
+            <label>1. Primary Model Tier</label>
+            <div class="adv-opts" data-key="model">
+              <button type="button" class="adv-opt active" data-val="frontier">Frontier (Opus 5.5 / GPT-6-astra / Gemini 4)</button>
+              <button type="button" class="adv-opt" data-val="mid">Mid-Tier / Fast / Open-Weight</button>
+            </div>
+          </div>
+          <div class="adv-group">
+            <label>2. Concurrency &amp; Workflow Scale</label>
+            <div class="adv-opts" data-key="scale">
+              <button type="button" class="adv-opt" data-val="solo">Solo Interactive Session</button>
+              <button type="button" class="adv-opt active" data-val="multi">Parallel Multi-Agent (3&ndash;15 Threads)</button>
+              <button type="button" class="adv-opt" data-val="org">Org-Wide Governed Fleet</button>
+            </div>
+          </div>
+          <div class="adv-group">
+            <label>3. Security &amp; Execution Boundary</label>
+            <div class="adv-opts" data-key="sec">
+              <button type="button" class="adv-opt active" data-val="local">Local Dev + Git Worktrees</button>
+              <button type="button" class="adv-opt" data-val="sandbox">Strict Micro-VM / Container Sandbox</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adv-output" id="advisorOutput" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-top">
+        <div>
+          <div class="chapter-eyebrow" style="margin-bottom:0.1rem;">Knowledge Check</div>
+          <h3 style="margin:0;">Test Your Harness Engineering Intuition</h3>
+        </div>
+        <span class="mastery-pill" id="quizScorePill">Score: 0 / 5</span>
+      </div>
+      <div id="quizBody"></div>
+    </div>
+
+    <div class="card">
+      <div class="chapter-eyebrow" style="margin-bottom:0.2rem;">Primary Literature &amp; Late-2026 Industry Sources</div>
+      <h3 style="margin-bottom:0.8rem;">Curated Reading Room</h3>
+      <ul class="source-list">
+        <li>
+          <span class="source-org">Barbaste, Darrigol, Vu &amp; Wiltberger (Wavestone AI Lab / Inclusive Brains)</span> &mdash;
+          <a href="https://arxiv.org/abs/2609.00006" target="_blank" rel="noopener">Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents &mdash; A Source-Code Study of Eleven Systems</a> (Sep 2026)
+          <span class="ev ev--field">Field data</span>
+        </li>
+        <li>
+          <span class="source-org">Zeng, Luo et al. (Microsoft Research)</span> &mdash;
+          <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">Freehand: The Bitter Lesson Comes to Agent Harnesses</a> (Dec 2026) &middot;
+          <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener">GitHub</a>
+          <span class="ev ev--experiment">Experiment</span>
+        </li>
+        <li>
+          <span class="source-org">T3 Tools</span> &mdash;
+          <a href="https://t3.codes" target="_blank" rel="noopener">T3 Code: Local-First Control Plane &amp; Orchestrator V2 for Coding Agents</a> (2026)
+          <span class="ev ev--practitioner">Architecture</span>
+        </li>
+        <li>
+          <span class="source-org">Zed Industries &amp; Contributors</span> &mdash;
+          <a href="https://agentclientprotocol.com" target="_blank" rel="noopener">Agent Client Protocol (ACP): Standardizing Editor-to-Agent Communication</a> (2026)
+          <span class="ev ev--practitioner">Standard</span>
+        </li>
+        <li>
+          <span class="source-org">Anthropic Engineering</span> &mdash;
+          <a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Effective Harnesses for Long-Running Agents &amp; Claude Managed Agents</a> (2026)
+          <span class="ev ev--practitioner">Practitioner</span>
+        </li>
+        <li>
+          <span class="source-org">OpenAI Engineering</span> &mdash;
+          <a href="https://openai.com" target="_blank" rel="noopener">Harness Engineering: Leveraging Codex in an Agent-First World</a> (2026)
+          <span class="ev ev--practitioner">Case study</span>
+        </li>
+        <li>
+          <span class="source-org">Martin Fowler &amp; Birgitta B&ouml;ckeler (Thoughtworks)</span> &mdash;
+          <a href="https://martinfowler.com" target="_blank" rel="noopener">Harness Engineering: Feedforward Guides &amp; Feedback Sensors</a> (2026)
+          <span class="ev ev--practitioner">Framework</span>
+        </li>
+        <li>
+          <span class="source-org">Databricks</span> &mdash;
+          <a href="https://www.databricks.com" target="_blank" rel="noopener">Omnigent: Open-Source Enterprise Meta-Harness &amp; Multiplayer Agent Control</a> (2026)
+          <span class="ev ev--practitioner">Architecture</span>
+        </li>
+        <li>
+          <span class="source-org">OpenHands</span> &mdash;
+          <a href="https://openhands.dev" target="_blank" rel="noopener">Agent Canvas &amp; ACP Multi-Harness Orchestration</a> (2026)
+          <span class="ev ev--practitioner">Platform</span>
+        </li>
+        <li>
+          <span class="source-org">Yoonho Lee et al.</span> &mdash;
+          <a href="https://yoonholee.com" target="_blank" rel="noopener">Meta-Harness: End-to-End Optimization of Model Harnesses Over Raw Execution Traces</a> (2026)
+          <span class="ev ev--experiment">Research</span>
+        </li>
+        <li>
+          <span class="source-org">LangChain &amp; Vercel Engineering</span> &mdash;
+          <a href="https://blog.langchain.com" target="_blank" rel="noopener">Your Harness, Your Memory</a> &amp;
+          <a href="https://vercel.com" target="_blank" rel="noopener">Build Your Own AI Coding Agent Harness (Improvement Through Subtraction)</a> (2026)
+          <span class="ev ev--practitioner">Practitioner</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="chapter-footer-nav">
+      <button type="button" class="btn next-ch-btn" data-goto="5">&#8592; Back: Orchestrators</button>
+      <button type="button" class="btn btn-primary next-ch-btn" data-goto="1">Restart from Chapter 01 &#8634;</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  PDLC Futures Sketchpad &middot; Interactive Harnesses &amp; Orchestrators Guide &middot; December 2026 &middot;
+  <a href="index.html">Back to Research Atlas &#8594;</a>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const chapters = Array.from(document.querySelectorAll(".chapter"));
+  const stepTabs = Array.from(document.querySelectorAll(".step-tab"));
+  const visited = new Set(["1"]);
+  let currentChapter = 1;
+  let scrollMode = false;
+
+  function updateMastery() {
+    const count = visited.size;
+    document.getElementById("masteryText").textContent = count + " / 6";
+    document.getElementById("masteryFill").style.width = Math.round((count / 6) * 100) + "%";
+  }
+
+  function goToChapter(num, shouldScroll) {
+    currentChapter = Number(num);
+    visited.add(String(currentChapter));
+    stepTabs.forEach((btn) => {
+      const c = Number(btn.dataset.ch);
+      btn.classList.toggle("active", c === currentChapter);
+      if (visited.has(String(c))) btn.classList.add("visited");
+    });
+    if (!scrollMode) {
+      chapters.forEach((sec) => {
+        sec.classList.toggle("active-chapter", Number(sec.dataset.chapter) === currentChapter);
+      });
+      if (shouldScroll) {
+        const bar = document.querySelector(".course-bar");
+        const y = bar ? bar.offsetTop - 58 : 0;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    } else if (shouldScroll) {
+      const el = document.getElementById("ch-" + currentChapter);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    updateMastery();
+  }
+
+  stepTabs.forEach((btn) => btn.addEventListener("click", () => goToChapter(btn.dataset.ch, true)));
+  document.querySelectorAll(".next-ch-btn").forEach((btn) => btn.addEventListener("click", () => goToChapter(btn.dataset.goto, true)));
+  document.getElementById("startCourseBtn").addEventListener("click", () => goToChapter(1, true));
+  document.getElementById("jumpBitterBtn").addEventListener("click", () => goToChapter(3, true));
+  document.getElementById("jumpOrchBtn").addEventListener("click", () => goToChapter(5, true));
+
+  const modeDeckBtn = document.getElementById("modeDeckBtn");
+  const modeScrollBtn = document.getElementById("modeScrollBtn");
+  modeDeckBtn.addEventListener("click", () => {
+    scrollMode = false;
+    document.body.classList.remove("scroll-mode");
+    modeDeckBtn.classList.add("active");
+    modeScrollBtn.classList.remove("active");
+    goToChapter(currentChapter, false);
+  });
+  modeScrollBtn.addEventListener("click", () => {
+    scrollMode = true;
+    document.body.classList.add("scroll-mode");
+    modeScrollBtn.classList.add("active");
+    modeDeckBtn.classList.remove("active");
+    ["1","2","3","4","5","6"].forEach((k) => visited.add(k));
+    stepTabs.forEach((b) => b.classList.add("visited"));
+    updateMastery();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (scrollMode) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight" && currentChapter < 6) goToChapter(currentChapter + 1, true);
+    if (e.key === "ArrowLeft" && currentChapter > 1) goToChapter(currentChapter - 1, true);
+  });
+
+  /* ── Chapter 1: X-Ray Stack & Cybernetic Tabs ── */
+  const XRAY_DATA = {
+    "3": {
+      title: "Layer 3 · Harness Orchestrator (The Control Plane)",
+      color: "#2a78d6",
+      body: "Sits above individual coding agents to run 5–30 threads concurrently without merge chaos. Owns isolated Git worktrees, cross-provider delegation (e.g., Antigravity or Claude delegating a review or test task to Codex), unified diff inspection, PR assembly, and remote/mobile supervision.",
+      chips: ["T3 Code (BYOS)", "OpenHands Agent Canvas", "Databricks Omnigent", "Git Worktrees", "Linked Environments"],
+      failure: "Without Layer 3: terminal sprawl, file collisions across concurrent agents, harness lock-in, and zero visibility into background runs from mobile/web."
+    },
+    "2": {
+      title: "Layer 2 · Protocol & Contract Bus",
+      color: "#475569",
+      body: "The open interoperability layer that broke vendor silos in 2026. MCP connects agents outward to tools and orchestrators; ACP (JSON-RPC 2.0 over stdio) connects editors and canvases to any agent subprocess; AGENTS.md and Skills carry team rules across harnesses.",
+      chips: ["MCP (Tools)", "ACP (LSP for Agents)", "AGENTS.md", "Declarative Skills", "Hook Vocabularies"],
+      failure: "Without Layer 2: N×M custom plugins for every editor-agent pair, and rewriting your engineering guardrails whenever you swap models."
+    },
+    "1": {
+      title: "Layer 1 · The Agent Harness (Runtime Loop)",
+      color: "#2b7a5b",
+      body: "The software scaffolding that wraps a stateless LLM into an autonomous worker: inference/action loop, tool execution, context management, sandboxing, and verification sensors. The central 2026 lesson: keep hard safety boundaries strong, but subtract rigid behavioral presets for frontier models.",
+      chips: ["Claude Code", "Codex CLI", "OpenCode", "Pi", "Freehand", "Aider"],
+      failure: "Over-engineered Layer 1: 15K-token static prompts and 25 micro-tools act as a 'cage' on frontier models, cutting score and doubling API cost."
+    },
+    "0": {
+      title: "Layer 0 · Frontier Model (Reasoning Engine)",
+      color: "#eb6834",
+      body: "Stateless next-token / tool-call intelligence. Rapidly absorbing capabilities that used to require hardcoded harness scaffolding — including dynamic planning, self-compaction of context, and writing custom bash pipelines on the fly.",
+      chips: ["Claude Opus 5.5", "GPT-6-astra", "Gemini 4 Carbon / Neon", "DeepSeek V4.1"],
+      failure: "Model alone (no harness): cannot touch files, run tests, observe compiler errors, enforce least-privilege permissions, or persist state across turns."
+    }
+  };
+
+  const xrayInspector = document.getElementById("xrayInspector");
+  function renderXray(id) {
+    const d = XRAY_DATA[id];
+    xrayInspector.innerHTML = `
+      <div>
+        <h4 style="color:${d.color};">${d.title}</h4>
+        <p>${d.body}</p>
+        <div class="chip-row">${d.chips.map((c) => `<span class="tag-chip">${c}</span>`).join("")}</div>
+      </div>
+      <div class="inspector-meta"><strong>Failure mode if mis-engineered:</strong> ${d.failure}</div>
+    `;
+  }
+  document.querySelectorAll("#xrayButtons .stack-layer-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#xrayButtons .stack-layer-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderXray(btn.dataset.layer);
+    });
+  });
+  renderXray("3");
+
+  const CYBER_DATA = {
+    guides: "<strong>Feedforward Guides</strong> steer agent behavior <em>before</em> it writes a single line: concise <code>AGENTS.md</code> contracts, modular directory boundaries, progressive-disclosure Skills loaded on demand, and explicit architectural invariants. Keep them short so you don't burn prefix tokens.",
+    sensors: "<strong>Feedback Sensors</strong> catch and auto-correct mistakes <em>after</em> an action: fast unit tests, type-checkers, linters, LSP diagnostics fed straight back into the loop (OpenCode), and skeptical Evaluator agents (Anthropic). Deterministic sensors beat prose instructions every time.",
+    decouple: "<strong>Decoupling Brain from Hands</strong> (Anthropic Managed Agents): separating the durable <strong>Session</strong> (append-only event log), the <strong>Harness</strong> (execution loop), and the <strong>Sandbox</strong> (container/micro-VM) allows any layer to evolve or restart without losing multi-hour work."
+  };
+  const cyberPanel = document.getElementById("cyberPanel");
+  function renderCyber(k) { cyberPanel.innerHTML = CYBER_DATA[k]; }
+  document.querySelectorAll("#cyberTabs .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cyberTabs .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCyber(btn.dataset.cyber);
+    });
+  });
+  renderCyber("guides");
+
+  /* ── Chapter 2: 7 Subsystems & MVH ── */
+  const SUBSYSTEMS = {
+    loop: {
+      title: "01 · Agent Loop (Hand-Rolled Async Engine)",
+      color: "#2b7a5b",
+      body: "Alternates LLM inference with tool execution until a stop condition fires (no tool calls, max turns, token budget, or user interrupt). Across 4M LOC in arXiv:2609.00006, 11/11 systems hand-roll this loop rather than importing LangChain or AutoGen.",
+      chips: ["0/11 agent frameworks", "Streaming cancellation", "Retry + backoff", "Stop budgets"],
+      example: "Codex CLI runs a high-throughput Rust async loop; Pi keeps its entire core loop readable and forkable via session branching."
+    },
+    llm: {
+      title: "02 · LLM Integration & Prompt Cache Layout",
+      color: "#eb6834",
+      body: "Abstracts wire protocols (Anthropic Messages, OpenAI Responses, Gemini, LiteLLM/AI SDK) while protecting prefix cache hit rates. Separating static cacheable prefixes from volatile session state is one of the largest real-world cost levers.",
+      chips: ["Prefix cache boundaries", "Tool-call streaming", "Provider routing", "Token telemetry"],
+      example: "Claude Code isolates global cache boundaries from per-session variables across ~40 conditional prompt layers; OpenCode connects to 75+ providers."
+    },
+    tools: {
+      title: "03 · Tools & Actions (Deterministic Retrieval)",
+      color: "#475569",
+      body: "Exposes filesystem edits, shell commands, and search. Striking empirical finding: 0/11 harnesses use vector embeddings for code retrieval — deterministic ripgrep, globbing, tree-sitter AST maps, and LSP diagnostics win on freshness and precision.",
+      chips: ["0/11 vector code search", "ripgrep / glob", "apply_patch / diff", "LSP feedback"],
+      example: "Codex uses a dedicated apply_patch grammar; OpenCode feeds LSP compiler diagnostics straight back after edits; Freehand collapses all tools into raw bash."
+    },
+    memory: {
+      title: "04 · Memory & Context Management",
+      color: "#2a78d6",
+      body: "Prevents context rot across multi-hour runs via output truncation, progressive disclosure, checkpointing, and compaction. The frontier debate (Dec 2026): opaque automatic compaction vs. Freehand's editable history file where the model prunes itself.",
+      chips: ["Stdout truncation", "Session checkpoints", "Compaction vs self-edit", "Cross-session artifacts"],
+      example: "Claude Code checkpoints & rewinds sessions; OpenCode uses shadow-git undo; Freehand exposes conversation history as a file the model edits directly."
+    },
+    safety: {
+      title: "05 · Safety, Permissions & Sandboxing",
+      color: "#b5454b",
+      body: "Enforces least-privilege boundaries: OS-level sandboxes (Seatbelt/Landlock), Docker/micro-VMs, granular command approval policies, and secret redaction. Even minimalist harnesses need hard outer sandboxes when running autonomous bash.",
+      chips: ["OS Sandbox", "Docker / Micro-VM", "Approval policies", "Path & network limits"],
+      example: "Codex pairs OS sandboxing with explicit approval policies; OpenHands isolates runs in Docker/Kubernetes/VPC containers."
+    },
+    orch: {
+      title: "06 · Multi-Agent Orchestration",
+      color: "#2a78d6",
+      body: "Spawns parallel subagents, assigns isolated workspaces, and coordinates results without context pollution. In late 2026, this subsystem split upward into dedicated multi-harness control planes (T3 Code, Omnigent, OpenHands Canvas).",
+      chips: ["Subagent spawning", "Typed mailboxes", "Git worktrees", "Planner / Evaluator"],
+      example: "Codex implements typed mailbox channels via AgentControl::spawn_agent(); Claude Code supports native worktrees and dynamic subagent workflows."
+    },
+    ext: {
+      title: "07 · Extensibility & The Platform Turn",
+      color: "#52525b",
+      body: "Hooks, declarative Skills packages (9/11 systems), MCP servers (8/11), ACP hosting, and importable SDKs. Harnesses matured into full extensible platforms that converge on shared hook events and configuration schemas.",
+      chips: ["9/11 Skills", "8/11 MCP", "Pre/Post-Tool Hooks", "Importable SDKs"],
+      example: "Pi ships minimal core + npm/git TypeScript extensions; OpenHands acts as an ACP harness host wrapping Claude Code, Codex, and Pi."
+    }
+  };
+
+  const subInspector = document.getElementById("subsystemInspector");
+  function renderSubsystem(key) {
+    const s = SUBSYSTEMS[key];
+    subInspector.innerHTML = `
+      <div>
+        <h4 style="color:${s.color};">${s.title}</h4>
+        <p>${s.body}</p>
+        <div class="chip-row">${s.chips.map((c) => `<span class="tag-chip">${c}</span>`).join("")}</div>
+      </div>
+      <div class="inspector-meta"><strong>In production codebases:</strong> ${s.example}</div>
+    `;
+  }
+  document.querySelectorAll(".sub-node").forEach((node) => {
+    node.addEventListener("click", () => {
+      document.querySelectorAll(".sub-node").forEach((n) => n.classList.remove("active"));
+      node.classList.add("active");
+      renderSubsystem(node.dataset.sub);
+    });
+  });
+  renderSubsystem("loop");
+
+  const MVH_LINES = [
+    { step: 1, html: '<span class="code-cm"># arXiv:2609.00006 §16.10 — Minimum Viable Harness (~90 lines distilled)</span>' },
+    { step: 1, html: 'SYSTEM = load_contract(<span class="code-str">"AGENTS.md"</span>)  <span class="code-cm"># lean, cacheable prefix</span>' },
+    { step: 1, html: 'history = [{<span class="code-str">"role"</span>: <span class="code-str">"system"</span>, <span class="code-str">"content"</span>: SYSTEM}, {<span class="code-str">"role"</span>: <span class="code-str">"user"</span>, <span class="code-str">"content"</span>: goal}]' },
+    { step: 2, html: '<span class="code-kw">async def</span> <span class="code-fn">run_harness</span>(history, max_turns=40):' },
+    { step: 2, html: '  <span class="code-kw">for</span> turn <span class="code-kw">in</span> range(max_turns):  <span class="code-cm"># hand-rolled async loop (0/11 use LangChain)</span>' },
+    { step: 2, html: '    msg = <span class="code-kw">await</span> llm.stream(history, tools=TOOLS)' },
+    { step: 2, html: '    history.append(msg)' },
+    { step: 2, html: '    <span class="code-kw">if not</span> msg.tool_calls: <span class="code-kw">return</span> msg.text  <span class="code-cm"># clean stop condition</span>' },
+    { step: 3, html: '    <span class="code-kw">for</span> call <span class="code-kw">in</span> msg.tool_calls:' },
+    { step: 3, html: '      <span class="code-kw">if not</span> policy.approve(call, sandbox=SANDBOX):  <span class="code-cm"># explicit safety gate</span>' },
+    { step: 3, html: '        history.append(denied(call)); <span class="code-kw">continue</span>' },
+    { step: 4, html: '      out = <span class="code-kw">await</span> dispatch_tool(call)  <span class="code-cm"># bash / rg / patch (no vector DB)</span>' },
+    { step: 4, html: '      history.append(truncate(out, max_chars=16_000))' },
+    { step: 5, html: '    <span class="code-kw">if</span> token_meter(history) &gt; BUDGET_LIMIT:  <span class="code-cm"># prevent context rot</span>' },
+    { step: 5, html: '      history = compact_or_let_model_edit(history)' }
+  ];
+  const mvhCode = document.getElementById("mvhCode");
+  function renderMvh(activeStep) {
+    mvhCode.innerHTML = MVH_LINES.map((l) => {
+      const cls = l.step === activeStep ? "code-line hl" : "code-line code-dim";
+      return `<span class="${cls}">${l.html}</span>`;
+    }).join("");
+  }
+  document.querySelectorAll("#mvhSteps .mvh-step-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#mvhSteps .mvh-step-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMvh(Number(btn.dataset.mvh));
+    });
+  });
+  renderMvh(1);
+
+  /* ── Chapter 3: Crutch-to-Cage Simulator & Primitives ── */
+  const capSlider = document.getElementById("capSlider");
+  const simTierReadout = document.getElementById("simTierReadout");
+  const simLine = document.getElementById("simLine");
+  const dotHeavy = document.getElementById("dotHeavy");
+  const dotFree = document.getElementById("dotFree");
+  const simReadout = document.getElementById("simReadout");
+
+  function updateCrutchSim(val) {
+    const t = Math.max(0, Math.min(100, Number(val))) / 100;
+    const x = 52 + t * 460;
+    const heavyScore = 56 + 23 * Math.pow(t, 0.72);
+    const freeScore = 49.8 + 35.2 * Math.pow(t, 0.88);
+    const delta = freeScore - heavyScore;
+    const costSave = Math.round(28 + t * 23);
+    const speedSave = Math.round(17 + t * 45);
+
+    const yHeavy = 240 - ((heavyScore - 42) / 50) * 212;
+    const yFree = 240 - ((freeScore - 42) / 50) * 212;
+
+    simLine.setAttribute("x1", x.toFixed(1));
+    simLine.setAttribute("x2", x.toFixed(1));
+    dotHeavy.setAttribute("cx", x.toFixed(1));
+    dotHeavy.setAttribute("cy", yHeavy.toFixed(1));
+    dotFree.setAttribute("cx", x.toFixed(1));
+    dotFree.setAttribute("cy", yFree.toFixed(1));
+
+    let tierName, verdictColor, verdictText, verdictExplain;
+    if (t < 0.38) {
+      tierName = `Lower-Tier (${Math.round(t * 100)}%)`;
+      verdictColor = "#b5454b";
+      verdictText = "Crutch Wins · Keep Structured Harness";
+      verdictExplain = "Lower-tier models (GPT-6 Sol, Sonnet 5.5, DeepSeek V4.1 Flash) rely on first-party presets (+5.1 to +6.7 pts over minimalist bash).";
+    } else if (t < 0.62) {
+      tierName = `Inversion Zone (${Math.round(t * 100)}%)`;
+      verdictColor = "#eb6834";
+      verdictText = "Crossover · Start Subtracting Scaffolding";
+      verdictExplain = "Preset strategy prompts stop adding accuracy while still taxing every turn with 8.5K–15.1K static tokens.";
+    } else {
+      tierName = `Frontier Tier (${Math.round(t * 100)}%)`;
+      verdictColor = "#2a78d6";
+      verdictText = "Cage Broken · Freehand Minimalism Wins";
+      verdictExplain = "Across all 11 frontier settings (GPT-6-astra, Opus 5.5, Gemini 4 Carbon), Freehand beats native harnesses by +5.1 pts avg at −49% cost.";
+    }
+    simTierReadout.textContent = tierName;
+    const sign = delta >= 0 ? "+" : "";
+    simReadout.innerHTML = `
+      <div class="kpi-tile" style="border-left-color:${verdictColor};">
+        <div class="kpi-label">Regime Diagnosis</div>
+        <div class="kpi-val" style="font-size:1rem;color:${verdictColor};">${verdictText}</div>
+        <div class="kpi-sub">${verdictExplain}</div>
+      </div>
+      <div class="kpi-tile" style="border-left-color:${delta >= 0 ? "#2a78d6" : "#b5454b"};">
+        <div class="kpi-label">Freehand vs. 1st-Party Score Delta</div>
+        <div class="kpi-val" style="color:${delta >= 0 ? "#2a78d6" : "#b5454b"};">${sign}${delta.toFixed(1)} pts</div>
+        <div class="kpi-sub">Illustrative curve calibrated to arXiv:2612.02442 benchmarks</div>
+      </div>
+      <div class="kpi-tile" style="border-left-color:#2b7a5b;">
+        <div class="kpi-label">Economics &amp; Latency (Minimalist)</div>
+        <div class="kpi-val" style="color:#2b7a5b;">&minus;${costSave}% cost &middot; ${speedSave}% faster</div>
+        <div class="kpi-sub">~350-token prefix vs. 8.5K&ndash;15.1K first-party initialization</div>
+      </div>
+    `;
+  }
+  capSlider.addEventListener("input", (e) => {
+    document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+    updateCrutchSim(e.target.value);
+  });
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      capSlider.value = btn.dataset.cap;
+      updateCrutchSim(btn.dataset.cap);
+    });
+  });
+  updateCrutchSim(92);
+
+  const PRIM_CONTENT = {
+    bash: `# PRIMITIVE 01 — ONE UNIVERSAL SHELL TOOL
+$ bash(cmd="rg -n 'retry_policy' src/ && pytest tests/test_net.py -q")
+
+Why it beats 23 preset micro-tools on frontier models:
+• Zero schema bloat (~350 static tokens vs. 15,100 tokens).
+• Model composes pipes, background daemons, custom timeouts,
+  and one-off scripts dynamically using task evidence.
+• No fragile custom patch grammar mismatches.`,
+    mem: `# PRIMITIVE 02 — EDITABLE SELF-MANAGED MEMORY
+$ cat .freehand/history.md   # readable & editable by the agent
+  [turn 04] 14,200 chars of noisy build logs  --> PRUNED by model
+  [turn 05] Root cause note: race in pool.go:184 --> KEPT verbatim
+
+Why it beats opaque automatic compaction:
+• Hardcoded compaction thresholds throw away critical error lines.
+• Frontier models surgically drop dead branches & old screenshots
+  while preserving exact stack traces and invariants.`,
+    meter: `# PRIMITIVE 03 — LIVE TELEMETRY METER (PER TURN)
+[METER] ctx: 28,410 / 200,000 tok (14.2%) | cost: $0.19 | elapsed: 42s
+
+Why telemetry beats hardcoded rules:
+• Instead of surprise timeouts or silent truncations, the harness
+  hands real-time resource state to the model on every turn.
+• The model self-paces exploration, compacts early, and avoids loops.`
+  };
+  const primViewer = document.getElementById("primViewer");
+  function renderPrim(k) { primViewer.innerHTML = `<pre style="margin:0;white-space:pre-wrap;">${PRIM_CONTENT[k]}</pre>`; }
+  document.querySelectorAll("#primTabs .prim-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#primTabs .prim-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderPrim(btn.dataset.prim);
+    });
+  });
+  renderPrim("bash");
+
+  /* ── Chapter 4: 12-System Atlas & Head-to-Head Diff ── */
+  const SYSTEMS = [
+    { id: "claude", name: "Claude Code", cat: "first-party", lang: "TS / Node", license: "Proprietary", arch: "Maximalist Ecosystem Agent", desc: "40+ built-in tools, ~40 conditional prompt layers, native hooks, MCP, worktrees, checkpoints & dynamic workflows. Reference schema target.", scores: { minimal: 25, tools: 96, portable: 15, sandbox: 82, extend: 95, multi: 88 }, best: "Deep individual engineering inside Anthropic's ecosystem with rich hooks & MCP." },
+    { id: "codex", name: "Codex CLI", cat: "first-party", lang: "Rust / TS", license: "Apache-2.0", arch: "Performance & Policy Middle Path", desc: "Blazing Rust runtime, apply_patch grammar, strict OS-level sandboxing + approval policies, and typed mailbox concurrency (spawn_agent).", scores: { minimal: 40, tools: 72, portable: 25, sandbox: 94, extend: 75, multi: 85 }, best: "Fast, strictly policy-governed loops optimized for OpenAI Responses & caching." },
+    { id: "gemini", name: "Gemini CLI", cat: "first-party", lang: "TypeScript", license: "Apache-2.0", arch: "First-Party Extensible Terminal", desc: "Google's open-source terminal harness with native MCP support, declarative extensions, huge context leverage, and ACP compatibility.", scores: { minimal: 45, tools: 74, portable: 30, sandbox: 78, extend: 82, multi: 72 }, best: "Long-context repository analysis and Google ecosystem workflows." },
+    { id: "freehand", name: "Freehand (MSR)", cat: "minimalist", lang: "Python", license: "MIT", arch: "Bitter-Lesson Minimalist (2612.02442)", desc: "~350-token prefix, single bash tool, model-edited history file, and live token/cost meter. Beat 1st-party harnesses across all 11 frontier evals.", scores: { minimal: 100, tools: 20, portable: 95, sandbox: 65, extend: 55, multi: 45 }, best: "Peak accuracy and −49% cost on frontier models when outer sandbox is provided." },
+    { id: "pi", name: "Pi (pi.dev)", cat: "minimalist", lang: "TypeScript", license: "MIT", arch: "Hackable Minimalist Core", desc: "Under 1,000-token core prompt, 4 default tools, zero intrusive nag prompts, fast session branching, and npm/git TypeScript extensions across 15+ providers.", scores: { minimal: 92, tools: 38, portable: 86, sandbox: 45, extend: 92, multi: 60 }, best: "Power developers who want a lean, hackable terminal agent molded to their workflow." },
+    { id: "opencode", name: "OpenCode", cat: "platform", lang: "TypeScript", license: "MIT", arch: "Provider-Agnostic Client/Server TUI", desc: "Connects to 75+ providers, feeds real-time LSP diagnostics after every edit, includes shadow-git undo, modular SDK, and native ACP support.", scores: { minimal: 52, tools: 82, portable: 98, sandbox: 48, extend: 88, multi: 80 }, best: "Teams wanting maximum model portability with rich local IDE/LSP feedback." },
+    { id: "openhands", name: "OpenHands", cat: "platform", lang: "Python / TS", license: "MIT", arch: "Self-Hosted Platform & ACP Host", desc: "Full Agent Canvas running in Docker/VMs/K8s. Model-agnostic via LiteLLM AND hosts Claude Code, Codex, Pi & OpenCode as child harnesses via ACP.", scores: { minimal: 30, tools: 88, portable: 96, sandbox: 98, extend: 90, multi: 96 }, best: "Self-hosted team orchestration, long autonomous cloud runs, and multi-harness hosting." },
+    { id: "aider", name: "Aider", cat: "specialized", lang: "Python", license: "Apache-2.0", arch: "Git-Native Architect / Editor", desc: "Pioneered tree-sitter repo maps, automatic git commits per edit, and dual-model Architect/Editor separation for controlled diffs.", scores: { minimal: 65, tools: 58, portable: 90, sandbox: 42, extend: 62, multi: 50 }, best: "Clean git-integrated pair programming with explicit Architect/Editor model splits." },
+    { id: "vibe", name: "Mistral Vibe", cat: "first-party", lang: "Python", license: "Apache-2.0", arch: "Fast Open-Weight Lab Harness", desc: "Mistral's lightweight CLI harness included in arXiv:2609.00006, emphasizing snappy iteration, repo rules, and open-weight model ergonomics.", scores: { minimal: 68, tools: 60, portable: 55, sandbox: 60, extend: 68, multi: 52 }, best: "Low-latency coding loops paired with Mistral and open-weight coding models." },
+    { id: "miniswe", name: "Mini-SWE-Agent", cat: "minimalist", lang: "Python", license: "MIT", arch: "Benchmark Minimalist Reference", desc: "Ultra-compact bash-centric harness proving how little code is needed for competitive SWE-bench resolution without bloated agent frameworks.", scores: { minimal: 95, tools: 22, portable: 90, sandbox: 85, extend: 40, multi: 35 }, best: "Controlled research baselines, benchmark evaluations, and learning harness internals." },
+    { id: "hermes", name: "Hermes", cat: "specialized", lang: "Python / TS", license: "Open Source", arch: "Structured Skills & Eval Harness", desc: "One of the 11 audited codebases in arXiv:2609.00006 showcasing modular skill loading, deterministic verification, and clean tool abstractions.", scores: { minimal: 58, tools: 68, portable: 82, sandbox: 70, extend: 80, multi: 64 }, best: "Structured skill-driven workflows and reproducible verification loops." },
+    { id: "openclaw", name: "OpenClaw", cat: "specialized", lang: "TypeScript", license: "Open Source", arch: "Multi-Channel Messaging Harness", desc: "Diverges from pure terminal UX by bringing coding-agent execution loops into messaging channels (e.g., Telegram) for ambient asynchronous control.", scores: { minimal: 48, tools: 74, portable: 80, sandbox: 66, extend: 78, multi: 74 }, best: "Async chat-native task delegation and ambient mobile-first coding triggers." }
+  ];
+
+  let selA = "claude";
+  let selB = "freehand";
+  let currentCat = "all";
+
+  const atlasGrid = document.getElementById("atlasGrid");
+  const diffSelA = document.getElementById("diffSelA");
+  const diffSelB = document.getElementById("diffSelB");
+  const diffBars = document.getElementById("diffBars");
+  const diffVerdict = document.getElementById("diffVerdict");
+
+  function populateSelects() {
+    const opts = SYSTEMS.map((s) => `<option value="${s.id}">${s.name}</option>`).join("");
+    diffSelA.innerHTML = opts;
+    diffSelB.innerHTML = opts;
+    diffSelA.value = selA;
+    diffSelB.value = selB;
+  }
+
+  function renderAtlas() {
+    const list = currentCat === "all" ? SYSTEMS : SYSTEMS.filter((s) => s.cat === currentCat);
+    atlasGrid.innerHTML = list.map((s) => {
+      const cls = s.id === selA ? "sys-card selected-a" : s.id === selB ? "sys-card selected-b" : "sys-card";
+      const badge = s.id === selA ? '<span style="color:#2a78d6;font-weight:700;">● Slot A</span>' : s.id === selB ? '<span style="color:#eb6834;font-weight:700;">● Slot B</span>' : "Click to compare";
+      return `
+        <article class="${cls}" data-id="${s.id}" tabindex="0">
+          <div>
+            <div class="sys-top">
+              <div class="sys-name">${s.name}</div>
+              <span class="sys-lang">${s.lang}</span>
+            </div>
+            <div class="sys-arch">${s.arch}</div>
+            <p class="sys-desc">${s.desc}</p>
+          </div>
+          <div class="sys-foot">
+            <span>${s.license}</span>
+            <span>${badge}</span>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    atlasGrid.querySelectorAll(".sys-card").forEach((card) => {
+      const pick = () => {
+        const id = card.dataset.id;
+        if (id !== selA) { selB = selA; selA = id; }
+        diffSelA.value = selA;
+        diffSelB.value = selB;
+        renderAtlas();
+        renderDiff();
+      };
+      card.addEventListener("click", pick);
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+  }
+
+  const AXES = [
+    ["minimal", "Prompt Minimalism"],
+    ["tools", "Built-in Tool Breadth"],
+    ["portable", "Model Portability"],
+    ["sandbox", "Sandbox Isolation"],
+    ["extend", "Hooks / Skills / SDK"],
+    ["multi", "Multi-Agent / ACP"]
+  ];
+
+  function renderDiff() {
+    const a = SYSTEMS.find((s) => s.id === selA);
+    const b = SYSTEMS.find((s) => s.id === selB);
+    diffBars.innerHTML = AXES.map(([k, lbl]) => `
+      <div class="diff-metric-row">
+        <div class="diff-metric-lbl">${lbl}</div>
+        <div class="diff-bar-wrap">
+          <div class="diff-track"><div class="diff-fill-a" style="width:${a.scores[k]}%;"></div></div>
+          <span class="diff-score" style="color:#2a78d6;">${a.scores[k]}</span>
+        </div>
+        <div class="diff-bar-wrap">
+          <div class="diff-track"><div class="diff-fill-b" style="width:${b.scores[k]}%;"></div></div>
+          <span class="diff-score" style="color:#eb6834;">${b.scores[k]}</span>
+        </div>
+      </div>
+    `).join("");
+
+    diffVerdict.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+        <div><strong style="color:#2a78d6;">${a.name} (${a.lang}, ${a.license}):</strong> ${a.best}</div>
+        <div><strong style="color:#eb6834;">${b.name} (${b.lang}, ${b.license}):</strong> ${b.best}</div>
+      </div>
+    `;
+  }
+
+  populateSelects();
+  renderAtlas();
+  renderDiff();
+
+  diffSelA.addEventListener("change", () => { selA = diffSelA.value; renderAtlas(); renderDiff(); });
+  diffSelB.addEventListener("change", () => { selB = diffSelB.value; renderAtlas(); renderDiff(); });
+  document.querySelectorAll("#atlasFilters .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#atlasFilters .pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCat = btn.dataset.cat;
+      renderAtlas();
+    });
+  });
+
+  /* ── Chapter 5: Orchestrator Simulator ── */
+  const SCENARIOS = {
+    delegate: {
+      title: "Cross-Harness MCP Delegation (T3 Code Orchestrator V2)",
+      desc: "Your primary thread (Antigravity or Claude Code) inspects orchestrator_capabilities and calls delegate_task over MCP to spin up a child thread on OpenAI Codex in an isolated worktree. The parent keeps working, receives the verified diff asynchronously, and merges clean.",
+      label: "MCP TOOL CALL → CROSS-PROVIDER CHILD",
+      wire: `{
+  "tool": "delegate_task",
+  "target": { "provider": "openai-codex", "model": "gpt-6-astra" },
+  "isolation": "worktree",
+  "mode": "async",
+  "task": "Write integration tests & verify edge cases in auth/session.ts"
+}
+// ← Async reply: PR branch ready, 28/28 tests green, 0 merge conflicts`,
+      highlight: ["wireLeft", "wireMid"]
+    },
+    worktree: {
+      title: "Parallel Git Worktree Isolation (Zero File Collisions)",
+      desc: "Running 3–15 agents on one checkout causes catastrophic clobbering. T3 Code binds every thread to its own git worktree & branch (wt/feat-ui, wt/review-ci, wt/perf), renders inline diffs per thread, and compiles a one-click PR with auto-cleanup.",
+      label: "WORKTREE LIFECYCLE & DIFF AGGREGATION",
+      wire: `$ git worktree add .t3/wt/feat-ui   -b feat/agent-ui   origin/main
+$ git worktree add .t3/wt/review-ci -b fix/ci-flaky    origin/main
+$ git worktree add .t3/wt/perf      -b perf/cache-hit  origin/main
+
+[T3 Control Plane] 3 harnesses running in parallel (BYOS local tokens)
+[Diff Reviewer]    Ready: +412 −88 across 6 files → [Create PR]`,
+      highlight: ["wireLeft", "wireMid", "wireRight"]
+    },
+    remote: {
+      title: "Linked VPS + Mobile Supervision (Tailscale / Tunnels)",
+      desc: "Kick off a heavy multi-hour refactor on your remote Linux workstation or VPS, close your laptop, and monitor streaming tool output, approve permissions, or hand off threads right from the T3 Code iOS/Android app or web surface.",
+      label: "LINKED ENVIRONMENT HANDOFF",
+      wire: `Client:    iOS App (thin surface) ──Tailscale──▶ Remote VPS Server
+Action:    t3_thread_handoff({ environmentId: "vps-dev-01" })
+Auth:      BYOS local CLI credentials on remote host (no token resale)
+Notify:    Push alert → "Build green & diff ready for approval"`,
+      highlight: ["wireTop", "wireRight"]
+    },
+    acp: {
+      title: "ACP Harness Hosting (LSP for Coding Agents)",
+      desc: "Using the Agent Client Protocol (JSON-RPC 2.0 over stdio), an orchestrator or editor (OpenHands Agent Canvas, Zed, T3 Code) spawns any compliant harness — Claude Code, Gemini CLI, OpenCode, Pi — as a standardized subprocess with streamed diffs & permission prompts.",
+      label: "ACP JSON-RPC 2.0 OVER STDIO",
+      wire: `--> {"jsonrpc":"2.0","id":7,"method":"session/prompt",
+     "params":{"sessionId":"s_94","prompt":[{"type":"text","text":"Fix race"}]}}
+<-- {"jsonrpc":"2.0","method":"session/update",
+     "params":{"update":"tool_call","tool":"bash","status":"running"}}
+<-- {"jsonrpc":"2.0","method":"session/request_permission",
+     "params":{"action":"git push","scope":"branch"}}`,
+      highlight: ["wireTop", "wireLeft", "wireRight"]
+    }
+  };
+
+  function renderScenario(key) {
+    const s = SCENARIOS[key];
+    document.getElementById("orchTitle").textContent = s.title;
+    document.getElementById("orchDesc").textContent = s.desc;
+    document.getElementById("orchProtoLabel").textContent = s.label;
+    document.getElementById("orchProtoBody").textContent = s.wire;
+
+    ["wireTop", "wireLeft", "wireMid", "wireRight"].forEach((id) => {
+      const el = document.getElementById(id);
+      const on = s.highlight.includes(id);
+      el.setAttribute("opacity", on ? "1" : "0.22");
+      el.setAttribute("stroke-width", on ? "3.2" : "1.5");
+    });
+  }
+  document.querySelectorAll("#orchScenarios .scen-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#orchScenarios .scen-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderScenario(btn.dataset.scen);
+    });
+  });
+  renderScenario("delegate");
+
+  /* ── Chapter 6: Advisor ── */
+  const advState = { model: "frontier", scale: "multi", sec: "local" };
+  function renderAdvisor() {
+    const { model, scale, sec } = advState;
+    const harnessRec = model === "frontier"
+      ? "Minimalist / Bitter-Lesson Harness (Freehand-style, Pi, or lean Claude Code) — strip redundant micro-tools & giant prompt workflows so you don't cage frontier reasoning."
+      : "Structured First-Party / Guided Harness (Codex CLI, Claude Code, or OpenCode with LSP sensors) — weaker/fast models gain +5.1 to +6.7 pts from structured guardrails.";
+
+    let orchRec = "";
+    if (scale === "solo") {
+      orchRec = "Single local CLI or Zed via ACP — no heavy fleet layer required yet; keep AGENTS.md crisp and rely on fast unit-test sensors.";
+    } else if (scale === "multi") {
+      orchRec = "T3 Code (Orchestrator V2) — BYOS local server binding every parallel thread to its own Git worktree, enabling cross-harness MCP delegation (e.g., Antigravity/Claude + Codex review) and mobile/web supervision.";
+    } else {
+      orchRec = "Databricks Omnigent or OpenHands Agent Canvas — YAML-driven multi-harness routing, centralized cost & security policies, live multiplayer session debugging, and ACP child-harness hosting.";
+    }
+
+    const secRec = sec === "local"
+      ? "Git worktree isolation + explicit permission gates + pre-commit test/typecheck sensors (Hashimoto permanent-fix discipline)."
+      : "Decoupled Sandbox (Docker / Micro-VM / K8s VPC) with strict egress rules and ephemeral credentials — mandatory when giving autonomous agents raw bash access.";
+
+    const title = model === "frontier" && scale === "multi"
+      ? "Recommended: Lean Frontier Harnesses + T3 Code Worktree Control Plane"
+      : model === "mid" && scale === "org"
+      ? "Recommended: Guided Multi-Provider Harnesses + Governed Meta-Harness"
+      : `Recommended: ${model === "frontier" ? "Minimalist Frontier" : "Structured Guided"} + ${scale === "org" ? "Enterprise Canvas" : scale === "multi" ? "Multi-Worktree Orchestrator" : "Lean Single-Loop"} Stack`;
+
+    document.getElementById("advisorOutput").innerHTML = `
+      <div class="adv-rec-title">${title}</div>
+      <div class="adv-layers">
+        <div class="adv-layer"><strong>Layer 1 · Harness Strategy</strong>${harnessRec}</div>
+        <div class="adv-layer"><strong>Layer 3 · Orchestrator / Control Surface</strong>${orchRec}</div>
+        <div class="adv-layer"><strong>Safety &amp; Verification Boundary</strong>${secRec}</div>
+      </div>
+      <div style="font-size:0.76rem;color:hsl(var(--muted-foreground));">
+        <strong style="color:hsl(var(--foreground));">Watch-out:</strong> ${model === "frontier" ? "Audit your system prompt & tool catalog quarterly — delete workarounds built for older models before they become dead weight." : "Do not remove structured tool schemas or step guides until you benchmark a frontier upgrade on your own repo."}
+      </div>
+    `;
+  }
+  document.querySelectorAll("#advisorControls .adv-opts").forEach((grp) => {
+    const key = grp.dataset.key;
+    grp.querySelectorAll(".adv-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        grp.querySelectorAll(".adv-opt").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        advState[key] = btn.dataset.val;
+        renderAdvisor();
+      });
+    });
+  });
+  renderAdvisor();
+
+  /* ── Chapter 6: 5-Question Quiz ── */
+  const QUIZ = [
+    {
+      q: "1. Across ~4M lines of code in 11 production coding agents (arXiv:2609.00006), how many imported a general-purpose agent framework like LangChain or used vector embeddings for code search?",
+      choices: [
+        "9 of 11 used frameworks, and 8 of 11 used vector search",
+        "Zero of 11 used either — all hand-rolled async loops and deterministic search (ripgrep/glob/tree-sitter)",
+        "Only Python harnesses used LangChain; Rust and TypeScript harnesses hand-rolled loops"
+      ],
+      ans: 1,
+      exp: "0 / 11! Every audited production harness hand-rolled its async execution loop and relied on deterministic lexical/AST tools (ripgrep, glob, tree-sitter, LSP) rather than vector embeddings."
+    },
+    {
+      q: "2. What is the core 'Crutch-to-Cage' discovery in Microsoft Research's Freehand paper (arXiv:2612.02442)?",
+      choices: [
+        "Minimalist harnesses win on every model regardless of size or capability",
+        "Heavy preset prompts & tool catalogs help weaker models (+5.1–6.7 pts) but restrict frontier models, where Freehand wins by +5.1 pts avg at −49% cost",
+        "Adding more specialized tools always improves frontier accuracy if prompt caching is enabled"
+      ],
+      ans: 1,
+      exp: "That's the Bitter Lesson inversion: heavy scaffolding is a helpful crutch for lower-tier models, but becomes a costly cage for frontier models (GPT-6-astra, Opus 5.5, Gemini 4 Carbon)."
+    },
+    {
+      q: "3. How does Freehand replace opaque automatic context compaction?",
+      choices: [
+        "It exposes conversation history as a readable/editable file alongside a live token/cost meter so the model prunes its own context",
+        "It embeds all past turns into a local vector database",
+        "It restarts the session every 10 turns with a fixed summary prompt"
+      ],
+      ans: 0,
+      exp: "Freehand's 3 primitives are a single bash tool, an editable history file (self-managed memory), and a per-turn resource meter — all in ~350 static tokens."
+    },
+    {
+      q: "4. What is the clean architectural difference between MCP and ACP?",
+      choices: [
+        "MCP is proprietary to Anthropic; ACP is proprietary to OpenAI",
+        "MCP connects an agent to external tools & orchestrators; ACP connects an editor/UI client to the agent harness itself (like LSP for agents)",
+        "ACP replaces Git worktrees for parallel isolation"
+      ],
+      ans: 1,
+      exp: "MCP = Agent ↔ Tools/Data/Orchestrator (e.g., delegate_task). ACP (JSON-RPC 2.0 over stdio) = Client/Editor/Canvas ↔ Agent subprocess. Most ACP agents also act as MCP clients."
+    },
+    {
+      q: "5. Why does a harness orchestrator like T3 Code bind parallel agent threads to isolated Git worktrees?",
+      choices: [
+        "To let multiple heterogeneous harnesses (e.g., Antigravity, Claude Code, Codex) edit concurrently without clobbering each other's files, while enabling clean per-thread diffs and PRs",
+        "Because Git worktrees reduce LLM API token pricing by 49%",
+        "Because MCP cannot run inside a standard Git repository"
+      ],
+      ans: 0,
+      exp: "When running 5–30 agents concurrently, shared working trees cause immediate file collisions. Isolated Git worktrees keep each delegated thread clean until reviewed and merged."
+    }
+  ];
+
+  let qIdx = 0, qScore = 0, qAnswered = false;
+  const quizBody = document.getElementById("quizBody");
+  const quizScorePill = document.getElementById("quizScorePill");
+
+  function renderQuiz() {
+    if (qIdx >= QUIZ.length) {
+      const pct = Math.round((qScore / QUIZ.length) * 100);
+      const rank = qScore === 5 ? "Principal Harness Architect" : qScore >= 3 ? "Agentic Systems Engineer" : "Harness Explorer";
+      quizBody.innerHTML = `
+        <div style="text-align:center;padding:1.25rem 0.5rem;">
+          <div style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:0.3rem;">Diagnostic Complete</div>
+          <div style="font-size:1.55rem;font-weight:700;margin-bottom:0.35rem;">${qScore} / ${QUIZ.length} (${pct}%) &mdash; ${rank}</div>
+          <p style="font-size:0.86rem;color:hsl(var(--muted-foreground));max-width:520px;margin:0 auto 1rem;">You&rsquo;ve covered the 7 subsystems (2609.00006), the Bitter Lesson Crutch-to-Cage inversion (2612.02442), and the multi-harness orchestration layer (T3 Code, ACP, Omnigent).</p>
+          <button type="button" class="btn" id="retakeQuizBtn">Retake Quiz &#8634;</button>
+        </div>
+      `;
+      document.getElementById("retakeQuizBtn").addEventListener("click", () => {
+        qIdx = 0; qScore = 0; qAnswered = false;
+        quizScorePill.textContent = "Score: 0 / 5";
+        renderQuiz();
+      });
+      return;
+    }
+
+    qAnswered = false;
+    const item = QUIZ[qIdx];
+    quizBody.innerHTML = `
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-choices">
+        ${item.choices.map((c, i) => `<button type="button" class="quiz-choice" data-i="${i}">${c}</button>`).join("")}
+      </div>
+      <div class="quiz-feedback" id="qFeed"></div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="btn btn-primary" id="qNextBtn" style="display:none;">${qIdx === QUIZ.length - 1 ? "See Final Rank →" : "Next Question →"}</button>
+      </div>
+    `;
+
+    const choiceBtns = Array.from(quizBody.querySelectorAll(".quiz-choice"));
+    const feed = document.getElementById("qFeed");
+    const nextBtn = document.getElementById("qNextBtn");
+
+    choiceBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (qAnswered) return;
+        qAnswered = true;
+        const pick = Number(btn.dataset.i);
+        choiceBtns.forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === item.ans) b.classList.add("correct");
+          else if (idx === pick) b.classList.add("wrong");
+        });
+        if (pick === item.ans) {
+          qScore++;
+          quizScorePill.textContent = `Score: ${qScore} / ${QUIZ.length}`;
+        }
+        feed.innerHTML = `<strong>${pick === item.ans ? "Spot on." : "Not quite."}</strong> ${item.exp}`;
+        feed.classList.add("show");
+        nextBtn.style.display = "inline-flex";
+      });
+    });
+
+    nextBtn.addEventListener("click", () => { qIdx++; renderQuiz(); });
+  }
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
