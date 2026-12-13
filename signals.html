@@ -263,7 +263,7 @@
     </p>
     <div class="sig-meta-row">
       <span class="sig-meta-pill pulse">Updated weekly</span>
-      <span>Last refresh &middot; <strong style="color:hsl(var(--foreground));">6 Dec 2026</strong></span>
+      <span>Last refresh &middot; <strong style="color:hsl(var(--foreground));">13 Dec 2026</strong></span>
       <span>&middot; Refresh cadence: every Sunday evening</span>
       <span>&middot; <a href="#methodology" style="color:hsl(var(--foreground));">How this is produced &rarr;</a></span>
     </div>
@@ -271,14 +271,150 @@
 
   <!-- Filters (visual / progressive enhancement) -->
   <div class="sig-filters" id="sigFilters">
-    <button class="sig-chip active" data-filter="all">All <span class="sig-chip-count">136</span></button>
-    <button class="sig-chip" data-filter="sdlc">SDLC &middot; Engineering <span class="sig-chip-count">11</span></button>
-    <button class="sig-chip" data-filter="ambient">Ambient intent <span class="sig-chip-count">25</span></button>
-    <button class="sig-chip" data-filter="agentic">Agentic execution <span class="sig-chip-count">37</span></button>
+    <button class="sig-chip active" data-filter="all">All <span class="sig-chip-count">147</span></button>
+    <button class="sig-chip" data-filter="sdlc">SDLC &middot; Engineering <span class="sig-chip-count">15</span></button>
+    <button class="sig-chip" data-filter="ambient">Ambient intent <span class="sig-chip-count">26</span></button>
+    <button class="sig-chip" data-filter="agentic">Agentic execution <span class="sig-chip-count">41</span></button>
     <button class="sig-chip" data-filter="ephemeral">Ephemeral UX <span class="sig-chip-count">26</span></button>
-    <button class="sig-chip" data-filter="cross">Cross-cutting <span class="sig-chip-count">37</span></button>
+    <button class="sig-chip" data-filter="cross">Cross-cutting <span class="sig-chip-count">39</span></button>
     <a href="graph.html" class="sig-chip" style="text-decoration:none; margin-left:auto;">Graph view &rarr;</a>
   </div>
+
+  <!-- ── Week of 7–13 December 2026 ── -->
+  <section class="sig-week fade-in">
+    <header class="sig-week-hdr">
+      <div>
+        <div class="sig-week-num">Week 50 &middot; 2026</div>
+        <div class="sig-week-range">7&ndash;13 December 2026</div>
+      </div>
+      <div class="sig-source">11 signals</div>
+    </header>
+    <div class="sig-week-tldr">
+      <strong>Headline of the week:</strong> The signal is <em>agents getting their own identity and checks</em>. Claude Tag in Slack reached general availability with a short-lived credential per agent, Claude Duet left research preview, and four Claude Code releases tightened what unattended agents may do. Only Anthropic&rsquo;s own changelogs were reachable as primary sources this run (GitHub, OpenAI and Google hosts failed to resolve), so launches from other vendors reported only by aggregators are left out.
+    </div>
+    <div class="sig-week-sdlc">
+      <strong>SDLC shift:</strong> Checks around coding agents are being <em>extended to the agent&rsquo;s own scaffolding</em>: auto mode now reviews edits to hook scripts and ignores approvals that come from hooks, sandboxes stop reading saved credentials by default, and scripted runs stop or exit non-zero rather than continue under a different account or a failed prompt.
+    </div>
+
+    <!-- SDLC: Software engineering -->
+    <div class="sig-layer sdlc" data-layer="sdlc">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">SE</span> Software engineering &middot; SDLC</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 8</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.340: managed effort level, auto mode blocks flagged MCP browser actions, expired enterprise logins stop the session</a></div>
+          <div class="sig-item-summary">Administrators can now <em>fix how much reasoning effort developers&rsquo; agents use</em> and keep the agent from quietly using a different credential. A new <code>lockedEffortLevel</code> managed setting pins the effort level. Claude Code usually stops when a Team or Enterprise login expires instead of falling back to a saved Console sign-in. Auto mode blocks flagged browser and simulator actions from MCP servers even when a rule allows them, and accept-edits mode now asks before every <code>mv</code>.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Governance</span><span class="sig-tag">Engineering practice</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 9</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.341: sandboxed commands no longer read saved SSH and cloud logins; scripted runs stop before switching accounts</a></div>
+          <div class="sig-item-summary">The default sandbox is moving toward <em>no ambient credentials for agent-run commands</em>. Sandboxed commands no longer read saved SSH, cloud and similar logins by default. <code>claude -p</code> now stops before continuing another account&rsquo;s or API key&rsquo;s session unless <code>--allow-account-switch</code> or <code>CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1</code> is set, so pipelines that relied on the old behaviour need updating. A new <code>customHeadersHelper</code> setting adds short-lived headers for gateways.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Security</span><span class="sig-tag">CI/CD</span><span class="sig-tag">Stage &middot; Operate</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 10</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.345: auto mode ignores approvals from skill, command and agent hooks; invalid managed sandbox settings no longer ignored</a></div>
+          <div class="sig-item-summary">An approval can now only come from <em>the person or the policy, not from code the agent can influence</em>. Auto mode ignores approvals given by skill, command and agent hooks. Invalid managed <code>sandbox</code> settings are no longer silently ignored, listed as a breaking change. The release also lets users press <code>p</code> in <code>/workflows</code> to resume failed or stopped workflows.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Trust</span><span class="sig-tag">Agentic coding</span><span class="sig-tag">Stage &middot; Review</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 11</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Code 2.1.346: auto mode checks agent edits to hook scripts; <code>claude -p</code> exits 1 when a prompt fails to build</a></div>
+          <div class="sig-item-summary">The review gate now covers <em>the scripts that enforce the other gates</em>. Auto mode checks Claude&rsquo;s own edits to scripts run by <code>PreToolUse</code> and <code>PermissionRequest</code> hooks. <code>claude -p</code> exits with status 1 when a skill or custom command fails to build its prompt, which CI can catch. The sandbox option <code>sandbox.allowNewRepositories</code> (macOS) and OpenTelemetry <code>error.type</code> spans were also added; on Linux the sandbox now uses the system&rsquo;s <code>bwrap</code> and <code>socat</code>, a breaking change.</div>
+          <div class="sig-item-tags"><span class="sig-tag">CI/CD</span><span class="sig-tag">Security</span><span class="sig-tag">Stage &middot; Release</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Layer 1: Ambient intent capture -->
+    <div class="sig-layer" data-layer="ambient">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">01</span> Ambient intent capture</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 10</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Duet is out of research preview</a></div>
+          <div class="sig-item-summary">A proactive agent that watches connected tools is now <em>a general product rather than a waitlisted trial</em>. Duet checks connected tools such as email and calendar, and is available on Pro, Max, Ultra and Team plans. The changelog entry gives no usage data or new safeguards beyond the preview write-ups logged earlier.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Anthropic</span><span class="sig-tag">Long-running</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Layer 2: Agentic execution -->
+    <div class="sig-layer" data-layer="agentic">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">02</span> Agentic execution</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 8</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Claude Tag in Slack is generally available</a></div>
+          <div class="sig-item-summary">Handing work to an agent <em>from inside a team channel</em> is now a supported enterprise path. On Team and Enterprise plans, people can tag Claude in a channel it has been added to and assign it work.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Enterprise</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 8</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Workload Authorization Grant (beta): each Claude Tag agent gets its own short-lived credential</a></div>
+          <div class="sig-item-summary">Agent identity is moving from <em>shared API keys to per-agent, short-lived credentials</em>. In Claude Tag, each agent receives its own temporary credential for the organisation&rsquo;s systems instead of one shared key. The entry does not say which identity systems it works with.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Governance</span><span class="sig-tag">Enterprise</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 9</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Async tools let Claude keep working while a tool runs (generally available)</a></div>
+          <div class="sig-item-summary">Long tool calls no longer have to <em>block the agent&rsquo;s turn</em>. An app can tell Claude that a tool is still running and send the result later, and Claude continues with other work in the meantime.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Long-running</span><span class="sig-tag">Orchestration</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 9</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Auto mode for custom tools in Claude Managed Agents (beta)</a></div>
+          <div class="sig-item-summary">The classifier-based approval used in coding is being <em>offered to agents built on the platform</em>. Custom tools in Managed Agents can now use any permission policy, including auto.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Trust</span><span class="sig-tag">Orchestration</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Cross-cutting -->
+    <div class="sig-layer cross" data-layer="cross">
+      <div class="sig-layer-hdr"><span class="sig-layer-num">&#8853;</span> Cross-cutting</div>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 9</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Security Center is generally available</a></div>
+          <div class="sig-item-summary">Enterprise owners get <em>one place to review security settings across chat, Cowork and Claude Code</em>. The beta logged last week is now generally available to Enterprise Owners and chosen members. The same day, the Compliance API began showing Microsoft Purview sensitivity labels on uploaded files in beta.</div>
+          <div class="sig-item-tags"><span class="sig-tag">Governance</span><span class="sig-tag">Enterprise</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+
+      <article class="sig-item">
+        <div class="sig-item-date">Dec 8</div>
+        <div class="sig-item-body">
+          <div class="sig-item-title"><a href="https://claude.com/changelog" target="_blank" rel="noopener">Anthropic &mdash; Updated Usage Policy and cyber safeguards for cryptanalysis</a></div>
+          <div class="sig-item-summary">A frontier lab is <em>writing a specific restricted domain into its usage policy</em>. Anthropic is expanding cyber safeguards and updating its Usage Policy to prevent new or improved ways to break widely used cryptography. Claude Code 2.1.345 followed on Dec 10 with automatic model switching for messages the safeguards flag as cryptanalysis (Fable 5.2 to 5.1, Opus 5.5 to Opus 5).</div>
+          <div class="sig-item-tags"><span class="sig-tag">Regulation</span><span class="sig-tag">Governance</span><span class="sig-tag">Anthropic</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <!-- ── Week of 30 November – 6 December 2026 ── -->
   <section class="sig-week fade-in">
